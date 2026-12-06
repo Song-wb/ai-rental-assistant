@@ -1,0 +1,10 @@
+node_modules/
+frontend/dist/
+backend/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+.env
+.DS_Store
+Chapter *.pptx
