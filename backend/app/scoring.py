@@ -1,10 +1,15 @@
 """Deterministic listing scores. The model never produces these numbers."""
 
+from hashlib import sha256
+from math import isfinite
 from typing import Dict, List, Optional
 
-RULE_VERSION = "1.0.0"
+from app.config import RULE_VERSION
 
-DEFAULT_WEIGHTS = {"cost": 0.35, "commute": 0.35, "living": 0.20, "amenities": 0.10}
+DIMENSIONS = {"cost": "经济成本", "commute": "通勤交通", "living": "房屋条件",
+              "nearby": "周边配套", "environment": "居住环境"}
+DEFAULT_WEIGHTS = dict.fromkeys(DIMENSIONS, 1.0)
+LEGACY_WEIGHTS = {"cost": 0.35, "commute": 0.35, "living": 0.20, "amenities": 0.10}
 
 FIELD_LABELS = {
     "rent": "月租",
@@ -34,22 +39,40 @@ def clamp(value: float, low: float, high: float) -> float:
     return max(low, min(high, value))
 
 
+def legacy(weights):
+    return bool(weights and "amenities" in weights and not {"nearby", "environment"}.intersection(weights))
+
+
 def normalize_weights(weights: Optional[Dict[str, float]]) -> Dict[str, float]:
-    raw = dict(DEFAULT_WEIGHTS)
-    if weights:
-        for key in DEFAULT_WEIGHTS:
-            if key in weights and weights[key] is not None:
-                raw[key] = float(weights[key])
-    if any(value < 0 for value in raw.values()):
+    keys = LEGACY_WEIGHTS if legacy(weights) else DEFAULT_WEIGHTS
+    if weights and set(weights) - keys.keys():
+        raise ValueError("请检查评分维度")
+    raw = {key: float((weights or keys).get(key, 0)) for key in keys}
+    if any(not isfinite(value) or value < 0 for value in raw.values()):
         raise ValueError("权重不能为负数")
     total = sum(raw.values())
-    if total <= 0:
-        raise ValueError("权重总和必须大于 0")
-    return {key: round(raw[key] / total, 4) for key in DEFAULT_WEIGHTS}
+    if not isfinite(total) or total <= 0:
+        raise ValueError("请至少选择一个在意的维度")
+    return {key: value / total for key, value in raw.items()}
+
+
+def need_key(text):
+    return "need_" + sha256(text.encode("utf-8")).hexdigest()[:32]
+
+
+def need_result(facts, need):
+    return facts.get(need_key(need["text"]))
+
+
+def commute_score(limit, minutes):
+    if minutes is None:
+        return None
+    ratio = minutes / limit
+    return round(max(0, 100 - 20 * ratio if ratio <= 1 else 80 * (3 - 2 * ratio)), 2)
 
 
 def has_living_preferences(preference: dict) -> bool:
-    if preference.get("min_rooms") or preference.get("min_area") or preference.get("elevator_preferred"):
+    if preference.get("min_rooms") or preference.get("min_area") or (preference.get("elevator_preferred") and not preference.get("elevator_hard")):
         return True
     lease = preference.get("lease_type") or "either"
     if lease in ("whole", "shared") and not preference.get("lease_hard"):
@@ -66,11 +89,16 @@ def active_weights(preference: dict) -> Dict[str, float]:
     if has_living_preferences(preference):
         selected["living"] = base["living"]
     if preference.get("amenities"):
-        selected["amenities"] = base["amenities"]
+        key = "amenities" if legacy(base) else "living"
+        selected[key] = base[key]
+    for need in preference.get("needs", []):
+        if not need["hard"] and not legacy(base):
+            key = need["dimension"]
+            selected[key] = base[key]
     total = sum(selected.values())
     if total <= 0:
-        raise ValueError("没有可用的评分项")
-    return {key: round(selected[key] / total, 4) for key in selected}
+        raise ValueError("请给至少一个有具体条件的维度设置重要程度")
+    return {key: value / total for key, value in selected.items() if value > 0}
 
 
 def plateau_score(limit: Optional[float], actual: Optional[float]) -> Optional[float]:
@@ -87,7 +115,7 @@ def _item(key, label, dimension, weight, score, detail) -> dict:
         "key": key,
         "label": label,
         "dimension": dimension,
-        "weight": round(weight, 4),
+        "weight": weight,
         "score": None if score is None else round(float(score), 2),
         "known": known,
         "detail": detail,
@@ -104,7 +132,7 @@ def _living_items(facts: dict, preference: dict, share: float) -> List[dict]:
         area = facts.get("area")
         score = None if area is None else (100 if area >= preference["min_area"] else 0)
         specs.append(("area", "面积", score, "期望至少 %s㎡" % preference["min_area"]))
-    if preference.get("elevator_preferred"):
+    if preference.get("elevator_preferred") and not preference.get("elevator_hard"):
         elevator = facts.get("elevator")
         score = None if elevator is None else (100 if elevator else 0)
         specs.append(("elevator", "电梯", score, "期望有电梯"))
@@ -142,26 +170,44 @@ def _amenity_items(facts: dict, preference: dict, share: float) -> List[dict]:
     return items
 
 
+def budget_margin(facts: dict, budget: float) -> dict:
+    """A bound on the missing amount, never an imputed charge."""
+    rent, fees = facts.get("rent"), facts.get("monthly_fees")
+    if rent is None and fees is None:
+        return {"remaining": None, "missing": "both"}
+    missing = "rent" if rent is None else "monthly_fees" if fees is None else None
+    known = round(sum(v for v in (rent, fees) if v is not None), 2)
+    return {"remaining": round(budget - known, 2), "missing": missing}
+
+
 def hard_constraints(facts: dict, preference: dict) -> List[dict]:
     checks = []
     budget = float(preference["budget"])
-    rent = facts.get("rent")
     fees = facts.get("monthly_fees")
-    if rent is None:
-        status, detail = "unknown", "月租未知，不能判断是否在预算内"
-        known_cost = None
+    margin = budget_margin(facts, budget)
+    left = margin["remaining"]
+    if left is None:
+        status, detail = "unknown", "请确认月租和每月固定费用"
+    elif left < 0:
+        status = "fail"
+        detail = f"已知费用至少超预算 {abs(left):g} 元" if margin["missing"] else f"每月超预算 {abs(left):g} 元"
+    elif margin["missing"]:
+        label = "固定月费" if fees is None else "月租"
+        status, detail = "unknown", f"请确认{label}，不超过 {left:g} 元才符合预算"
     else:
-        known_cost = rent if fees is None else rent + fees
-        if known_cost > budget:
-            status = "fail"
-            detail = "已知月度成本 %g 元，已经超过预算 %g 元" % (known_cost, budget)
-        elif fees is None:
-            status = "unknown"
-            detail = "月租 %g 元，固定月费未知，不能把未知费用当成 0" % rent
-        else:
-            status = "pass"
-            detail = "已知月度成本 %g 元，不超过预算 %g 元" % (known_cost, budget)
+        status, detail = "pass", f"每月预算还剩 {left:g} 元" if left else "刚好达到月预算"
     checks.append({"key": "budget", "label": "月预算", "status": status, "detail": detail})
+
+    if preference.get("commute_hard"):
+        minutes = facts.get("commute_minutes")
+        limit = preference["commute_limit_minutes"]
+        if minutes is None:
+            status, detail = "unknown", f"请确认单程通勤是否在 {limit:g} 分钟内"
+        elif minutes > limit:
+            status, detail = "fail", f"单程通勤超出上限 {minutes - limit:g} 分钟"
+        else:
+            status, detail = "pass", f"单程通勤 {minutes:g} 分钟，符合上限"
+        checks.append({"key": "commute", "label": "单程通勤", "status": status, "detail": detail})
 
     if preference.get("lease_hard") and preference.get("lease_type") in ("whole", "shared"):
         expected = preference["lease_type"]
@@ -184,6 +230,14 @@ def hard_constraints(facts: dict, preference: dict) -> List[dict]:
         else:
             status, detail = "fail", "资料写明不允许宠物"
         checks.append({"key": "pets", "label": "宠物", "status": status, "detail": detail})
+    mandatory = [(need_key(n["text"]), n["text"]) for n in preference.get("needs", []) if n["hard"]]
+    if preference.get("elevator_preferred") and preference.get("elevator_hard"):
+        mandatory.append(("elevator", "有电梯"))
+    for key, label in mandatory:
+        value = facts.get(key)
+        status = "unknown" if value is None else "pass" if value else "fail"
+        prefix = {"unknown": "请确认是否满足", "pass": "已满足", "fail": "不满足"}[status]
+        checks.append({"key": key, "label": label, "status": status, "detail": f"{prefix}「{label}」"})
     return checks
 
 
@@ -195,20 +249,20 @@ def _group(checks: List[dict]) -> str:
     return "pass"
 
 
-def _dimensions(items: List[dict]) -> List[dict]:
-    labels = {"cost": "成本", "commute": "通勤", "living": "居住", "amenities": "设施"}
+def _dimensions(items: List[dict], old: bool) -> List[dict]:
+    labels = {"cost": "成本", "commute": "通勤", "living": "居住", "amenities": "设施"} if old else DIMENSIONS
     rows = []
-    for key in ("cost", "commute", "living", "amenities"):
+    for key in labels:
         subset = [item for item in items if item["dimension"] == key]
         if not subset:
             rows.append({"key": key, "label": labels[key], "score": None, "known": False, "weight": 0})
             continue
         known = [item for item in subset if item["known"]]
         weight = sum(item["weight"] for item in subset)
-        if not known:
+        known_weight = sum(item["weight"] for item in known)
+        if not known_weight:
             score = None
         else:
-            known_weight = sum(item["weight"] for item in known)
             score = round(sum(item["weight"] * item["score"] for item in known) / known_weight, 2)
         rows.append(
             {
@@ -216,7 +270,7 @@ def _dimensions(items: List[dict]) -> List[dict]:
                 "label": labels[key],
                 "score": score,
                 "known": bool(known),
-                "weight": round(weight, 4),
+                "weight": weight,
             }
         )
     return rows
@@ -224,45 +278,73 @@ def _dimensions(items: List[dict]) -> List[dict]:
 
 def score_listing(facts: dict, preference: dict) -> dict:
     weights = active_weights(preference)
+    old = legacy(preference.get("weights"))
     rent = facts.get("rent")
     fees = facts.get("monthly_fees")
-    cost = None if rent is None or fees is None else rent + fees
+    cost = None if rent is None or fees is None else round(rent + fees, 2)
     cost_score = plateau_score(float(preference["budget"]), cost)
     if cost is None:
         cost_detail = "月租或固定月费未知，成本分不计算"
     else:
         cost_detail = "月度成本 %g 元，预算 %g 元" % (cost, preference["budget"])
 
+    if cost is not None and (not old or preference.get("prefer_savings")):
+        cost_score = round(100 * clamp(1 - cost / preference["budget"], 0, 1), 2)
+        cost_detail += "，按剩余预算占比计分（最低 0 分）"
+
     commute = facts.get("commute_minutes")
-    commute_score = plateau_score(float(preference["commute_limit_minutes"]), commute)
+    time_score = (plateau_score if old else commute_score)(float(preference["commute_limit_minutes"]), commute)
     if commute is None:
         commute_detail = "通勤分钟数未知"
     else:
-        commute_detail = "%g 分钟，上限 %g 分钟" % (commute, preference["commute_limit_minutes"])
+        commute_detail = "%g 分钟，目标 %g 分钟" % (commute, preference["commute_limit_minutes"])
 
     items = []
     if weights.get("cost", 0) > 0:
         items.append(_item("cost", "成本", "cost", weights["cost"], cost_score, cost_detail))
     if weights.get("commute", 0) > 0:
-        items.append(_item("commute", "通勤", "commute", weights["commute"], commute_score, commute_detail))
+        items.append(_item("commute", "通勤", "commute", weights["commute"], time_score, commute_detail))
     items.extend(_living_items(facts, preference, weights.get("living", 0)))
-    items.extend(_amenity_items(facts, preference, weights.get("amenities", 0)))
+    if old:
+        items.extend(_amenity_items(facts, preference, weights.get("amenities", 0)))
+    else:
+        appliances = _amenity_items(facts, preference, weights.get("living", 0))
+        for item in appliances:
+            item["dimension"] = "living"
+        items.extend(appliances)
+        for need in preference.get("needs", []):
+            dim = need["dimension"]
+            if need["hard"] or not weights.get(dim):
+                continue
+            value = need_result(facts, need)
+            detail = "待核实" if value is None else "满足" if value else "不满足"
+            items.append(_item(need_key(need["text"]), need["text"], dim, 0,
+                               None if value is None else 100 if value else 0, detail))
+        # One fixed share per dimension, regardless of how many conditions it contains.
+        for key, share in weights.items():
+            parts = [item for item in items if item["dimension"] == key]
+            for item in parts:
+                item["weight"] = share / len(parts)
 
     known = [item for item in items if item["known"]]
-    coverage = round(sum(item["weight"] for item in known), 4)
-    rank = round(sum(item["weight"] * item["score"] for item in known), 2)
-    fit = None if coverage <= 0 else round(rank / coverage, 2)
+    total = sum(item["weight"] for item in items)
+    covered = sum(item["weight"] for item in known)
+    points = sum(item["weight"] * item["score"] for item in known)
+    coverage = round(covered / total, 4) if total else 0
+    rank = round(points / total, 2) if total else 0
+    fit = round(points / covered, 2) if covered else None
     checks = hard_constraints(facts, preference)
     return {
         "rule_version": RULE_VERSION,
         "group": _group(checks),
         "hard": checks,
         "items": items,
-        "dimensions": _dimensions(items),
+        "dimensions": _dimensions(items, old),
         "coverage": coverage,
         "fit": fit,
         "rank_score": rank,
         "monthly_cost": cost,
+        "budget_margin": budget_margin(facts, float(preference["budget"])),
         "insufficient": coverage <= 0,
     }
 

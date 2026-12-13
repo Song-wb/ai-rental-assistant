@@ -1,114 +1,214 @@
 <template>
-  <p v-if="error" class="error">{{ error }}</p>
+  <p v-if="error && !panel" role="alert" class="alert error">{{ error }}</p>
   <template v-if="board">
-    <div class="project-head">
-      <div>
-        <router-link class="textish" to="/">全部项目</router-link>
-        <h1>{{ board.project.name }}</h1>
-        <p class="meta">{{ board.project.city || "未填城市" }} · 偏好版本 {{ board.preference?.version || "尚未保存" }}</p>
+    <header class="page-head">
+      <h1>{{ board.project.name }}</h1>
+      <div class="actions">
+        <button v-if="board.preference && totalListings" class="btn" :disabled="busy" @click="openPanel('report')">生成报告</button>
+        <button type="button" class="btn btn-primary" :disabled="busy" @click="openPanel('add')">＋ 添加房源</button>
       </div>
-      <button class="primary" :disabled="!selected.length || busy" @click="makeReport">生成报告</button>
+    </header>
+
+    <div class="board-tools">
+      <template v-if="board.preference">
+        <div class="seg" role="group" aria-label="排序偏好">
+          <button type="button" :disabled="busy" :class="{ on: activePreset === 'default' }" :aria-pressed="activePreset === 'default'" @click="applyPreset(defaultWeights)">均衡</button>
+          <button type="button" :disabled="busy" :class="{ on: activePreset === 'commute' }" :aria-pressed="activePreset === 'commute'" @click="applyPreset(commuteWeights)">通勤优先</button>
+          <button type="button" :disabled="busy" :class="{ on: activePreset === 'budget' }" :aria-pressed="activePreset === 'budget'" @click="applyPreset(budgetWeights)">省钱优先</button>
+        </div>
+      </template>
+      <button class="filter-trigger" :disabled="busy" @click="openPanel('filters')" aria-label="调整选房条件">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+        <template v-if="board.preference">
+          <span class="limits">预算 {{ money(board.preference.budget) }} · 通勤 {{ board.preference.commute_limit_minutes }} 分钟{{ board.preference.commute_hard ? "以内" : "" }}</span>
+          <span class="short">条件</span>
+        </template>
+        <span v-else>设置选房条件</span>
+      </button>
     </div>
-    <div v-if="board.ai.mode === 'sample'" class="banner">
-      现在是样例分析：字段来自可检查的规则，没有调用外部模型。配置 AI_API_KEY 后，提取会改走模型，分数仍然由同一套规则计算。
-    </div>
-    <p v-if="shift" class="note">{{ shift }}</p>
-    <div class="split">
-      <form class="panel" @submit.prevent="save">
-        <h2>偏好</h2>
-        <label>月预算（元）<input v-model.number="form.budget" type="number" min="1" /></label>
-        <label>通勤上限（分钟）<input v-model.number="form.commute_limit_minutes" type="number" min="1" /></label>
-        <label>期望面积至少（㎡，可空）<input v-model="form.min_area" type="number" min="1" /></label>
-        <label class="check"><input v-model="form.elevator_preferred" type="checkbox" /> 希望有电梯</label>
-        <label>希望有的设施，用逗号分开<input v-model="amenityText" placeholder="洗衣机, 空调" /></label>
-        <div class="weights">
-          <label>成本权重<input v-model.number="form.weights.cost" type="number" min="0" step="0.05" /></label>
-          <label>通勤权重<input v-model.number="form.weights.commute" type="number" min="0" step="0.05" /></label>
-          <label>居住权重<input v-model.number="form.weights.living" type="number" min="0" step="0.05" /></label>
-          <label>设施权重<input v-model.number="form.weights.amenities" type="number" min="0" step="0.05" /></label>
-        </div>
-        <div class="row">
-          <button class="ghost" type="button" @click="applyPreset(defaultWeights)">默认权重</button>
-          <button class="ghost" type="button" @click="applyPreset(commuteWeights)">更看重通勤</button>
-        </div>
-        <button class="primary" :disabled="busy">保存并重算</button>
-        <p class="small">没有勾选的居住条件不占权重。未知费用不会按 0 计算。不超过预算时成本分为 100，在 1.5 倍预算时降到 0。</p>
-      </form>
-      <section>
-        <div class="panel" style="overflow-x: auto">
-          <h2>比较</h2>
-          <p v-if="!board.preference" class="small">先保存偏好。没有偏好时只保存资料，不计算分数。</p>
-          <table v-else>
-            <thead>
-              <tr>
-                <th></th>
-                <th>房源</th>
-                <th>分组</th>
-                <th>成本</th>
-                <th>通勤</th>
-                <th>居住</th>
-                <th>设施</th>
-                <th>完整度</th>
-                <th>排序分</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="card in flat" :key="card.id">
-                <td><input type="checkbox" :value="card.id" v-model="selected" /></td>
-                <td><router-link :to="`/l/${card.id}`">{{ card.title }}</router-link></td>
-                <td>{{ groupLabel[card.score.group] }}</td>
-                <td>{{ dim(card, "cost") }}</td>
-                <td>{{ dim(card, "commute") }}</td>
-                <td>{{ dim(card, "living") }}</td>
-                <td>{{ dim(card, "amenities") }}</td>
-                <td>{{ card.score.insufficient ? "资料不足" : Math.round(card.score.coverage * 100) + "%" }}</td>
-                <td>{{ card.score.insufficient ? "—" : scoreText(card.score.rank_score) }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <section v-for="key in ['pass', 'review', 'fail']" :key="key" class="group">
-          <h2 class="section-title">{{ groupLabel[key] }}</h2>
-          <div v-if="!board.groups[key].length" class="small">这一组是空的。</div>
-          <div class="cards">
-            <router-link v-for="card in board.groups[key]" :key="card.id" class="card" :to="`/l/${card.id}`">
-              <span class="tag" :class="key">{{ groupLabel[key] }}</span>
+
+    <p class="sr-only" role="status">{{ shift }}</p>
+    <div v-if="!totalListings" class="empty">添加第一套房源，开始比较。</div>
+    <table v-else class="board-table" aria-label="房源对比">
+      <thead><tr><th>房源</th><th>每月固定支出</th><th>单程通勤</th><th>排序分</th><th>状态</th></tr></thead>
+      <tbody v-for="key in visibleGroups" :key="key" :class="['group-block', key]">
+        <tr v-for="card in board.groups[key]" :key="card.id" class="row-item">
+          <th scope="row">
+            <router-link class="row-main" :title="[card.location, issueNote(card)].filter(Boolean).join(' · ') || card.title" :to="'/l/' + card.id">
               <strong>{{ card.title }}</strong>
-              <span class="meta">{{ card.location || "位置未知" }} · 月租 {{ money(card.rent) }} · 通勤 {{ card.commute_minutes ?? "未知" }} 分钟</span>
-              <p class="small">{{ reason(card) }}</p>
-              <div class="scores" v-if="card.score && !card.score.insufficient">
-                <span>排序分 <b>{{ scoreText(card.score.rank_score) }}</b></span>
-                <span>适配 <b>{{ scoreText(card.score.fit) }}</b></span>
-              </div>
+              <span v-if="card.risks?.length" class="risk-line">需核实{{ card.risks.map((r:any) => r.label).join("、") }}</span>
             </router-link>
-          </div>
-        </section>
-        <section class="group">
-          <h2 class="section-title">添加房源</h2>
-          <form class="panel" @submit.prevent="addListing">
-            <label>标题<input v-model="draft.title" placeholder="例如：学校南门合租" /></label>
-            <label>来源链接，只记录，不会自动打开<input v-model="draft.source_url" /></label>
-            <label>原文<textarea v-model="draft.text" placeholder="把房源描述粘贴在这里"></textarea></label>
-            <button class="primary" :disabled="busy">保存原文</button>
-          </form>
-        </section>
-        <section class="group" v-if="board.reports.length">
-          <h2 class="section-title">已生成的报告</h2>
-          <div class="projects">
-            <router-link v-for="item in board.reports" :key="item.id" class="project-link" :to="`/r/${item.id}`">
+          </th>
+          <td class="cost-col">{{ card.score?.monthly_cost != null ? money(card.score.monthly_cost) : card.rent != null ? "月租 " + money(card.rent) : "待定" }}</td>
+          <td class="commute-col"><span class="short">通勤 </span>{{ card.commute_minutes == null ? "待确认" : card.commute_minutes + " 分钟" }}</td>
+          <td class="score-col" :class="{ unranked: key !== 'pass' || card.score.insufficient }">{{ key === 'pass' && !card.score.insufficient ? scoreText(card.score.rank_score) : "—" }}<span v-if="key === 'pass' && !card.score.insufficient" class="short"> 分</span></td>
+          <td class="state-col"><span class="state" :class="key" :title="issueNote(card)">{{ statusText(card, key) }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p v-if="board.comparison" class="comparison">{{ board.comparison }}</p>
+    <div class="extras">
+      <details v-if="board.reports.length" class="reports-section fold">
+        <summary>历史报告（{{ board.reports.length }}）</summary>
+        <div class="list-card">
+          <router-link v-for="item in board.reports" :key="item.id" class="list-row" :to="`/r/${item.id}`">
+            <span>
               <strong>{{ item.title }}</strong>
-              <span class="meta">{{ item.created_at }} · {{ item.ai_mode === "sample" ? "样例分析" : "模型提取" }}</span>
-            </router-link>
-          </div>
-        </section>
-      </section>
+              <span class="meta">{{ formatTime(item.created_at) }}</span>
+            </span>
+            <span class="muted">查看 →</span>
+          </router-link>
+        </div>
+      </details>
+      <details v-if="board.telemetry" class="fold">
+        <summary>项目统计</summary>
+        <div class="stats-drawer num">
+          <span>评分覆盖率<b>{{ board.telemetry.avg_coverage_pct }}%</b></span>
+          <span>看房进度<b>{{ board.telemetry.quality.checklist_done }}/{{ board.telemetry.quality.checklist_total }}</b></span>
+          <span>引文匹配<b>{{ board.telemetry.quality.verified_citations }}/{{ board.telemetry.quality.total_source_claims }}</b></span>
+          <span>解析完成<b>{{ board.telemetry.jobs.completed }}/{{ board.telemetry.jobs.total }}</b></span>
+          <span>估算费用<b>¥{{ board.telemetry.tokens.estimated_cost_cny.toFixed(4) }}</b>（{{ board.telemetry.tokens.total_tokens }} tokens）</span>
+        </div>
+      </details>
     </div>
+
+    <Panel v-if="panel === 'add'" title="添加房源" :busy="busy" :error="error" @close="closePanel">
+      <form class="add-form" ref="addForm" @submit.prevent="addListing(false)" @paste="onPaste">
+        <div class="grid-2">
+          <label class="field">标题<input v-model.trim="draft.title" required placeholder="例如：学校南门两居" /></label>
+          <label class="field">来源链接（选填）<input v-model="draft.source_url" placeholder="https://..." /></label>
+        </div>
+        <label class="field">房源描述<textarea v-model="draft.text" placeholder="粘贴中介发来的文案或聊天记录"></textarea></label>
+        <div class="field">
+          <label
+            class="upload-zone"
+            :class="{ drag: dragging }"
+            style="display: block"
+            @dragover.prevent="dragging = true"
+            @dragleave.prevent="dragging = false"
+            @drop.prevent="onDrop"
+          >
+            <input type="file" multiple accept="image/jpeg,image/png,image/webp" @change="onPickFiles" />
+            <span>选择、拖入或粘贴照片　{{ draftFiles.length }}/5</span>
+          </label>
+          <div v-if="draftFiles.length" class="thumb-grid">
+            <div v-for="(item, idx) in draftFiles" :key="item.url" class="thumb">
+              <img :src="item.url" :alt="item.file.name" />
+              <button class="thumb-remove" type="button" aria-label="移除照片" @click="removeDraftFile(idx)">×</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-sm" type="submit" :disabled="busy">{{ busy ? "保存中…" : "仅保存" }}</button>
+          <button class="btn btn-primary btn-sm" type="button" :disabled="busy" @click="submitAnalysis">
+            {{ busy ? saveStatusText || "处理中..." : "保存并解析" }}
+          </button>
+        </div>
+      </form>
+    </Panel>
+
+    <Panel v-if="panel === 'filters'" title="选房条件" :busy="busy" :error="error" @close="closePanel">
+      <form class="preferences" @submit.prevent="save">
+        <fieldset :disabled="busy">
+          <div class="grid-2">
+            <label class="field">月预算（元）<input v-model.number="form.budget" type="number" step="0.01" required min="1" /></label>
+            <label class="field">通勤（分钟）<input required v-model.number="form.commute_limit_minutes" type="number" min="1" /></label>
+          </div>
+
+          <label class="check limit"><input type="checkbox" v-model="form.commute_hard" /> 单程通勤不能超时</label>
+          <details class="fold">
+            <summary>户型、设施与养宠</summary>
+            <div class="body">
+              <div class="grid-2">
+                <label class="field">最少房间<input v-model="form.min_rooms" type="number" min="1" placeholder="不限" /></label>
+                <label class="field">最少面积（㎡）<input v-model="form.min_area" type="number" min="1" placeholder="不限" /></label>
+              </div>
+              <label class="field">
+                租赁方式
+                <select v-model="form.lease_type">
+                  <option value="either">不限</option>
+                  <option value="whole">整租</option>
+                  <option value="shared">合租</option>
+                </select>
+              </label>
+              <label v-if="form.lease_type !== 'either'" class="check indent">
+                <input v-model="form.lease_hard" type="checkbox" /> 必须满足
+              </label>
+              <label class="check"><input v-model="form.elevator_preferred" type="checkbox" /> 需要电梯</label>
+              <label v-if="form.elevator_preferred" class="check indent"><input v-model="form.elevator_hard" type="checkbox" /> 必须有电梯</label>
+              <label class="check"><input v-model="form.pets_required" type="checkbox" /> 允许养宠</label>
+              <label v-if="form.pets_required" class="check indent">
+                <input v-model="form.pets_hard" type="checkbox" /> 必须满足
+              </label>
+              <label class="field" style="margin-top: 8px">家电设施<input v-model="amenityText" placeholder="洗衣机, 空调" /></label>
+            </div>
+          </details>
+
+          <details class="fold" ref="needsPanel">
+            <summary>周边、环境与特殊需求{{ form.needs.length ? "（" + form.needs.length + "）" : "" }}</summary>
+            <div class="body">
+              <div class="need-actions">
+                <button type="button" class="btn btn-sm" v-for="tip in tips" :key="tip.text"
+                  :disabled="form.needs.some((n:any) => n.text === tip.text)" @click="addNeed(tip.dimension, tip.text)">{{ tip.text }}</button>
+              </div>
+              <div v-for="(need, i) in form.needs" :key="i" class="need-row">
+                <input v-model.trim="need.text" maxlength="80" :aria-label="'需求 ' + (Number(i)+1)" placeholder="例如，希望有独立书房" />
+                <div class="need-options">
+                  <select v-model="need.dimension" aria-label="所属维度">
+                    <option v-for="(name,key) in dimensions" :key="key" :value="key">{{ name }}</option>
+                  </select>
+                  <label class="check"><input v-model="need.hard" type="checkbox" />必须满足</label>
+                  <button type="button" class="link-btn" @click="form.needs.splice(i, 1)">删除</button>
+                </div>
+              </div>
+              <button type="button" class="link-btn" :disabled="form.needs.length >= 20" @click="addNeed('living')">＋ 添加需求</button>
+              <p v-if="form.needs.length" class="muted">解析时按原文核对。已有房源可重新解析，或在房源信息中确认。</p>
+            </div>
+          </details>
+          <div class="weight-head">
+            <strong>排序偏好</strong>
+            <button type="button" class="link-btn" @click="switchMode">{{ manual ? "按重要程度选" : "手动填权重" }}</button>
+          </div>
+          <p v-if="board.preference?.weights?.amenities != null" class="muted">保存后启用五维排序，家电计入房屋条件。</p>
+          <div v-for="(name,key) in dimensions" :key="key" class="weight-row">
+            <span>{{ name }}</span>
+            <button v-if="!enabled(key)" type="button" class="link-btn" @click="addNeed(key)">＋ 添加条件</button>
+            <input v-else-if="manual" type="number" v-model.number="form.weights[key]" :aria-label="name" required min="0" step="any" />
+            <select v-else v-model.number="form.weights[key]" :aria-label="name">
+              <option :value="0">不在意</option>
+              <option :value="1">一般</option>
+              <option :value="2">重要</option>
+              <option :value="4">非常重要</option>
+            </select>
+            <span class="muted num">{{ enabled(key) && totalWeight ? scoreText(100 * form.weights[key] / totalWeight) + "%" : "—" }}</span>
+          </div>
+          <p v-if="!totalWeight" class="priority">请至少选一个在意的维度。</p>
+          <button class="btn btn-primary btn-block" :disabled="!totalWeight">{{ board.preference ? "更新排序" : "保存条件" }}</button>
+        </fieldset>
+      </form>
+    </Panel>
+
+    <Panel v-if="panel === 'report'" title="选择报告房源" :busy="busy" :error="error" @close="closePanel">
+      <form @submit.prevent="makeReport">
+        <fieldset :disabled="busy">
+          <template v-for="key in visibleGroups" :key="key">
+            <label v-for="card in board.groups[key]" :key="card.id" class="report-choice">
+              <input type="checkbox" :value="card.id" v-model="selected" :disabled="!selected.includes(card.id) && selected.length >= 5" />
+              <span>{{ card.title }}</span><span class="muted">{{ groupLabel[key] }}</span>
+            </label>
+          </template>
+          <button class="btn btn-primary btn-block" :disabled="!selected.length">生成报告（{{ selected.length }}/5）</button>
+        </fieldset>
+      </form>
+    </Panel>
   </template>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import Panel from "../Panel.vue";
 import { api, groupLabel, money, scoreText } from "../api";
 
 const route = useRoute();
@@ -116,17 +216,70 @@ const router = useRouter();
 const board = ref<any>(null);
 const error = ref("");
 const busy = ref(false);
+const saveStatusText = ref("");
 const shift = ref("");
+const panel = ref<"add" | "filters" | "report" | null>(null);
+const addForm = ref<HTMLFormElement | null>(null);
+const dragging = ref(false);
 const selected = ref<string[]>([]);
-const amenityText = ref("洗衣机");
+const amenityText = ref("");
 const draft = reactive({ title: "", text: "", source_url: "" });
-const defaultWeights = { cost: 0.35, commute: 0.35, living: 0.2, amenities: 0.1 };
-const commuteWeights = { cost: 0.15, commute: 0.7, living: 0.1, amenities: 0.05 };
+const draftFiles = ref<{ file: File; url: string }[]>([]);
+
+const dimensions: Record<string,string> = {
+  cost: "经济成本", commute: "通勤交通", living: "房屋条件", nearby: "周边配套", environment: "居住环境",
+};
+const defaultWeights = { cost: 1, commute: 1, living: 1, nearby: 1, environment: 1 };
+const commuteWeights = { ...defaultWeights, commute: 4 };
+const budgetWeights = { ...defaultWeights, cost: 4 };
+const manual = ref(false);
+const needsPanel = ref<HTMLDetailsElement | null>(null);
+const tips = [
+  { text: "附近有超市", dimension: "nearby" },
+  { text: "卧室不临街", dimension: "environment" },
+  { text: "有独立书房", dimension: "living" },
+];
+
+function addNeed(dimension: string, text = "") {
+  if (form.needs.length >= 20) { error.value = "最多添加 20 条需求"; return; }
+  if (needsPanel.value) needsPanel.value.open = true;
+  form.needs.push({ text, dimension, hard: false });
+  nextTick(() => {
+    const rows = needsPanel.value?.querySelectorAll<HTMLInputElement>(".need-row > input");
+    rows?.[rows.length - 1]?.focus();
+  });
+}
+
+function enabled(key: string) {
+  if (key === "cost" || key === "commute") return true;
+  if (key === "living" && (form.min_area || form.min_rooms || amenityText.value.split(/[,，、]/).some(x => x.trim())
+      || (form.elevator_preferred && !form.elevator_hard) || (form.pets_required && !form.pets_hard)
+      || (form.lease_type !== "either" && !form.lease_hard))) return true;
+  return form.needs.some((n:any) => n.dimension === key && !n.hard && n.text.trim());
+}
+
+const totalWeight = computed(() => Object.keys(dimensions).reduce((s, k) => s + (enabled(k) ? Number(form.weights[k]) : 0), 0));
+
+function switchMode() {
+  if (manual.value) {
+    const max = Math.max(...Object.keys(dimensions).filter(enabled).map(k => Number(form.weights[k])));
+    for (const k in dimensions) {
+      const x = Number(form.weights[k]);
+      form.weights[k] = x <= 0 ? 0 : x < max * .375 ? 1 : x < max * .75 ? 2 : 4;
+    }
+  }
+  manual.value = !manual.value;
+}
+
 const form = reactive<any>({
   budget: 8000,
   commute_limit_minutes: 40,
-  min_area: 40,
-  elevator_preferred: true,
+  min_rooms: "",
+  min_area: "",
+  commute_hard: false,
+  needs: [],
+  elevator_hard: false,
+  elevator_preferred: false,
   lease_type: "either",
   lease_hard: false,
   pets_required: false,
@@ -134,58 +287,98 @@ const form = reactive<any>({
   weights: { ...defaultWeights },
 });
 
-const flat = computed(() => {
-  if (!board.value?.preference) return [];
-  return ["pass", "review", "fail"].flatMap((key) => board.value.groups[key]);
+const totalListings = computed(() => {
+  if (!board.value) return 0;
+  return ["pass", "review", "fail", "unscored"].reduce((sum, key) => sum + (board.value.groups[key]?.length || 0), 0);
 });
+
+const visibleGroups = computed(() => {
+  if (!board.value) return [];
+  return ["pass", "review", "fail", "unscored"].filter((key) => board.value.groups[key]?.length);
+});
+
+function sameWeights(a: any, b: any) {
+  const keys = Object.keys(dimensions);
+  const total = (x:any) => keys.reduce((s,k) => s + Number(x[k]), 0);
+  return keys.every(k => Math.abs(a[k]/total(a) - b[k]/total(b)) < 0.00001);
+}
+
+const activePreset = computed(() => {
+  const w = board.value?.preference?.weights;
+  if (!w) return "";
+  return sameWeights(w, defaultWeights) ? "default" : sameWeights(w, commuteWeights) ? "commute"
+    : sameWeights(w, budgetWeights) ? "budget" : "";
+});
+
+function formatTime(raw: string) {
+  if (!raw) return "";
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? raw : date.toLocaleString("zh-CN", { hour12: false });
+}
 
 function fill(preference: any) {
   if (!preference) return;
+  form.commute_hard = Boolean(preference.commute_hard);
+  form.needs = (preference.needs || []).map((n:any) => ({ ...n }));
+  form.elevator_hard = !!preference.elevator_hard;
   form.budget = preference.budget;
   form.commute_limit_minutes = preference.commute_limit_minutes;
+  form.min_rooms = preference.min_rooms ?? "";
   form.min_area = preference.min_area ?? "";
   form.elevator_preferred = preference.elevator_preferred;
   form.lease_type = preference.lease_type;
   form.lease_hard = preference.lease_hard;
   form.pets_required = preference.pets_required;
   form.pets_hard = preference.pets_hard;
-  form.weights = {
-    cost: Number(Number(preference.weights.cost).toFixed(2)),
-    commute: Number(Number(preference.weights.commute).toFixed(2)),
-    living: Number(Number(preference.weights.living).toFixed(2)),
-    amenities: Number(Number(preference.weights.amenities).toFixed(2)),
-  };
+  const w = preference.weights;
+  const preset = [defaultWeights, commuteWeights, budgetWeights].find(x => sameWeights(w, x));
+  manual.value = !preference.levels && !preset;
+  form.weights = { ...(preference.levels || preset || (w.amenities != null
+    ? {cost: w.cost, commute: w.commute, living: w.living + w.amenities, nearby: 0.1, environment: 0.1}
+    : w)) };
   amenityText.value = (preference.amenities || []).join("，");
 }
 
 function orderOf(data: any) {
-  return ["pass", "review", "fail"].flatMap((key) => data.groups[key].map((card: any) => card.title));
+  return data.groups.pass.map((card: any) => card.title);
 }
 
 async function load(previous: string[] = []) {
+  const firstLoad = !board.value || !board.value.preference;
   const data = await api<any>("/api/v1/projects/" + route.params.id);
   board.value = data;
   fill(data.preference);
   const ids = ["pass", "review", "fail", "unscored"].flatMap((key) => data.groups[key].map((card: any) => card.id));
-  if (!selected.value.length) selected.value = ids.slice(0, 5);
-  if (previous.length) {
-    const next = orderOf(data);
-    if (previous.join() !== next.join()) {
-      shift.value = `排序已按新权重重算：${previous.join(" → ")} 变为 ${next.join(" → ")}。房源资料没有变，变化来自权重，不是模型重新打分。`;
-    }
-  }
+  selected.value = selected.value.filter((id) => ids.includes(id));
+  if (firstLoad) selected.value = ids.slice(0, 5);
+  const next = orderOf(data);
+  shift.value = previous.length && next.length && previous[0] !== next[0] ? next[0] + " 排在首位" : "";
 }
 
 function payload() {
   return {
     ...form,
+    levels: manual.value ? null : form.weights,
+    weights: manual.value ? form.weights : undefined,
+    elevator_hard: form.elevator_preferred && form.elevator_hard,
+    min_rooms: form.min_rooms === "" || form.min_rooms === null ? null : Number(form.min_rooms),
     min_area: form.min_area === "" || form.min_area === null ? null : Number(form.min_area),
-    amenities: amenityText.value.split(/[,，]/).map((item) => item.trim()).filter(Boolean),
+    lease_hard: form.lease_type === "either" ? false : Boolean(form.lease_hard),
+    pets_hard: form.pets_required ? Boolean(form.pets_hard) : false,
+    amenities: amenityText.value
+      .split(/[,，、]/)
+      .map((item) => item.trim())
+      .filter(Boolean),
   };
 }
 
 async function save() {
   error.value = "";
+  if (form.needs.some((n:any) => !n.text.trim())) {
+    if (needsPanel.value) needsPanel.value.open = true;
+    error.value = "请填写或删除空白需求";
+    return;
+  }
   busy.value = true;
   const previous = board.value?.preference ? orderOf(board.value) : [];
   try {
@@ -194,7 +387,9 @@ async function save() {
       body: JSON.stringify(payload()),
     });
     await load(previous);
+    panel.value = null;
   } catch (err: any) {
+    if (!panel.value) fill(board.value.preference);
     error.value = err.message;
   } finally {
     busy.value = false;
@@ -202,25 +397,120 @@ async function save() {
 }
 
 function applyPreset(weights: any) {
+  manual.value = false;
   form.weights = { ...weights };
   save();
 }
 
-async function addListing() {
+function appendDraftFiles(list: FileList | File[]) {
+  const incoming = Array.from(list).filter((f) => f.type.startsWith("image/") || /\.(jpe?g|png|webp)$/i.test(f.name));
+  if (!incoming.length) return;
+  const remaining = Math.max(0, 5 - draftFiles.value.length);
+  if (incoming.length > remaining) {
+    error.value = "最多上传 5 张照片";
+  } else {
+    error.value = "";
+  }
+  for (const file of incoming.slice(0, remaining)) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      error.value = "请选择不超过 5 MB 的 JPG、PNG 或 WebP 照片";
+      continue;
+    }
+    draftFiles.value.push({ file, url: URL.createObjectURL(file) });
+  }
+}
+
+function onPickFiles(event: Event) {
+  const input = event.target as HTMLInputElement;
+  if (input.files?.length) appendDraftFiles(input.files);
+  input.value = "";
+}
+
+function onDrop(event: DragEvent) {
+  dragging.value = false;
+  if (event.dataTransfer?.files?.length) appendDraftFiles(event.dataTransfer.files);
+}
+
+function onPaste(event: ClipboardEvent) {
+  const files: File[] = [];
+  for (const item of Array.from(event.clipboardData?.items || [])) {
+    if (item.type.startsWith("image/")) {
+      const f = item.getAsFile();
+      if (f) files.push(f);
+    }
+  }
+  if (files.length) appendDraftFiles(files);
+}
+
+function removeDraftFile(index: number) {
+  const [removed] = draftFiles.value.splice(index, 1);
+  if (removed) URL.revokeObjectURL(removed.url);
+}
+
+function clearDraft() {
+  draft.title = "";
+  draft.text = "";
+  draft.source_url = "";
+  for (const item of draftFiles.value) URL.revokeObjectURL(item.url);
+  draftFiles.value = [];
+}
+
+function openPanel(name: "add" | "filters" | "report") {
+  error.value = "";
+  panel.value = name;
+}
+
+function closePanel() {
+  if (panel.value === "filters") fill(board.value.preference);
+  if (panel.value === "add") clearDraft();
+  error.value = "";
+  panel.value = null;
+}
+
+function submitAnalysis() {
+  if (addForm.value?.reportValidity()) addListing(true);
+}
+
+async function addListing(analyzeNow = false) {
   error.value = "";
   busy.value = true;
+  saveStatusText.value = "保存中...";
+  let createdId = "";
   try {
     const created = await api<any>("/api/v1/projects/" + route.params.id + "/listings", {
       method: "POST",
       body: JSON.stringify(draft),
     });
-    router.push("/l/" + created.id);
+    createdId = created.id;
+    const total = draftFiles.value.length;
+    for (let i = 0; i < total; i += 1) {
+      saveStatusText.value = `上传照片 (${i + 1}/${total})...`;
+      const body = new FormData();
+      body.append("file", draftFiles.value[i].file);
+      await api("/api/v1/listings/" + created.id + "/sources", { method: "POST", body });
+    }
+    if (analyzeNow) {
+      saveStatusText.value = "发起解析...";
+      await api("/api/v1/listings/" + created.id + "/analysis-jobs", { method: "POST" });
+    }
+    clearDraft();
+    panel.value = null;
+    router.push(total > 0 && !analyzeNow ? `/l/${created.id}?tab=source` : `/l/${created.id}`);
   } catch (err: any) {
-    error.value = err.message;
+    if (createdId) {
+      router.push({ path: "/l/" + createdId, query: { tab: "source", partial: "1" } });
+    } else {
+      error.value = err.message;
+    }
   } finally {
+    saveStatusText.value = "";
     busy.value = false;
   }
 }
+
+onBeforeUnmount(() => {
+  for (const item of draftFiles.value) URL.revokeObjectURL(item.url);
+});
 
 async function makeReport() {
   error.value = "";
@@ -228,7 +518,7 @@ async function makeReport() {
   try {
     const report = await api<any>("/api/v1/projects/" + route.params.id + "/reports", {
       method: "POST",
-      body: JSON.stringify({ listing_ids: selected.value.slice(0, 5) }),
+      body: JSON.stringify({ listing_ids: selected.value }),
     });
     router.push("/r/" + report.id);
   } catch (err: any) {
@@ -238,17 +528,21 @@ async function makeReport() {
   }
 }
 
-function dim(card: any, key: string) {
-  const item = card.score.dimensions.find((row: any) => row.key === key);
-  if (!item || !item.weight) return "未启用";
-  return item.known ? scoreText(item.score) : "未知";
+function statusText(card: any, key: string) {
+  if (key === "pass") return "符合";
+  if (key === "review" && card.score?.budget_margin?.missing === "monthly_fees") return "月费待确认";
+  if (key === "fail") {
+    const reason = card.score?.hard?.find((item: any) => item.status === "fail");
+    if (reason?.key === "budget") return "超预算";
+    if (reason?.key === "commute") return "通勤超时";
+    return "不符合";
+  }
+  return groupLabel[key];
 }
 
-function reason(card: any) {
-  const hard = card.score?.hard?.find((item: any) => item.status !== "pass");
-  if (hard) return hard.detail;
-  if (card.score?.insufficient) return "已知资料太少，先不要把它的排序分理解成适配程度。";
-  return "硬条件里没有已知的违反项。排序只用已知资料，缺失项不贡献分数。";
+function issueNote(card: any) {
+  const hard = card.score?.hard || [];
+  return (hard.find((item: any) => item.status === "fail") || hard.find((item: any) => item.status === "unknown"))?.detail || "";
 }
 
 onMounted(() => load().catch((err) => (error.value = err.message)));

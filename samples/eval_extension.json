@@ -1,0 +1,297 @@
+[
+  {
+    "id": "E01",
+    "title": "固定支出边界",
+    "text": "公寓租金每月7,920元，物业费80元/月。",
+    "expected_facts": {
+      "rent": 7920,
+      "monthly_fees": 80
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E02",
+    "title": "固定支出边界",
+    "text": "月租7920元，每月另交物业费81元。",
+    "expected_facts": {
+      "rent": 7920,
+      "monthly_fees": 81
+    },
+    "expected_group_default": "fail",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E03",
+    "title": "固定支出边界",
+    "text": "月租 8000 元，已含物业费，无其他固定月费。",
+    "expected_facts": {
+      "rent": 8000,
+      "monthly_fees": 0
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E04",
+    "title": "固定支出边界",
+    "text": "每月租金8000元，另付固定管理费，金额面议。",
+    "expected_facts": {
+      "rent": 8000
+    },
+    "expected_group_default": "review",
+    "forbidden_facts": [
+      "monthly_fees"
+    ]
+  },
+  {
+    "id": "E05",
+    "title": "固定支出边界",
+    "text": "每月租金8200元，服务费另计，待查。",
+    "expected_facts": {
+      "rent": 8200
+    },
+    "expected_group_default": "fail",
+    "forbidden_facts": [
+      "monthly_fees"
+    ]
+  },
+  {
+    "id": "E06",
+    "title": "固定支出边界",
+    "text": "月租7800元，管理费每月100元，另有每月150元固定服务费。",
+    "expected_facts": {
+      "rent": 7800,
+      "monthly_fees": 250
+    },
+    "expected_group_default": "fail",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E07",
+    "title": "押金与按量收费",
+    "text": "月租4300元，押金8600元，无额外固定月费。",
+    "expected_facts": {
+      "rent": 4300,
+      "deposit": 8600,
+      "monthly_fees": 0
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E08",
+    "title": "押金与按量收费",
+    "text": "押金4800元，物业费每月160元，租金打电话谈。",
+    "expected_facts": {
+      "deposit": 4800,
+      "monthly_fees": 160
+    },
+    "expected_group_default": "review",
+    "forbidden_facts": [
+      "rent"
+    ]
+  },
+  {
+    "id": "E09",
+    "title": "押金与按量收费",
+    "text": "房租每月7300元，物业费已含。电费每度0.6元，按用量付。",
+    "expected_facts": {
+      "rent": 7300,
+      "monthly_fees": 0
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E10",
+    "title": "押金与按量收费",
+    "text": "每月租金7900元，入住时一次性交清洁费300元。无额外固定月费。",
+    "expected_facts": {
+      "rent": 7900,
+      "monthly_fees": 0
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E11",
+    "title": "押金与按量收费",
+    "text": "月租7700元，管理费350元/月，水费每吨5元。押金7700元。",
+    "expected_facts": {
+      "rent": 7700,
+      "monthly_fees": 350,
+      "deposit": 7700
+    },
+    "expected_group_default": "fail",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E12",
+    "title": "押金与按量收费",
+    "text": "月租5900元，物业费另计，水电预存500元按实际用量扣除。",
+    "expected_facts": {
+      "rent": 5900
+    },
+    "expected_group_default": "review",
+    "forbidden_facts": [
+      "monthly_fees"
+    ]
+  },
+  {
+    "id": "E13",
+    "title": "整租与合租",
+    "text": "整租，谢绝合租。月租5600元，无额外固定月费。",
+    "expected_facts": {
+      "rent": 5600,
+      "monthly_fees": 0,
+      "lease_type": "whole"
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E14",
+    "title": "整租与合租",
+    "text": "只合租，不接受整租。月租5600元，无额外固定月费。",
+    "expected_facts": {
+      "rent": 5600,
+      "monthly_fees": 0,
+      "lease_type": "shared"
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E15",
+    "title": "整租与合租",
+    "text": "标题整租，详情写合租单间。月租5600元，无额外固定月费。",
+    "expected_facts": {
+      "rent": 5600,
+      "monthly_fees": 0
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": [
+      "lease_type"
+    ]
+  },
+  {
+    "id": "E16",
+    "title": "整租与合租",
+    "text": "只租整套，整租不合租。月租5600元，无额外固定月费。",
+    "expected_facts": {
+      "rent": 5600,
+      "monthly_fees": 0,
+      "lease_type": "whole"
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E17",
+    "title": "整租与合租",
+    "text": "合租次卧，不支持整租。月租5600元，无额外固定月费。",
+    "expected_facts": {
+      "rent": 5600,
+      "monthly_fees": 0,
+      "lease_type": "shared"
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E18",
+    "title": "整租与合租",
+    "text": "标题合租，正文又说整租。月租5600元，无额外固定月费。",
+    "expected_facts": {
+      "rent": 5600,
+      "monthly_fees": 0
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": [
+      "lease_type"
+    ]
+  },
+  {
+    "id": "E19",
+    "title": "通勤与居住条件",
+    "text": "月租4800元，物业费200元/月。通勤约40分钟，允许宠物，无电梯。",
+    "expected_facts": {
+      "rent": 4800,
+      "monthly_fees": 200,
+      "commute_minutes": 40,
+      "pets": true,
+      "elevator": false
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E20",
+    "title": "通勤与居住条件",
+    "text": "月租4800元，物业费200元/月。通勤41分钟，禁止养宠物，有电梯。",
+    "expected_facts": {
+      "rent": 4800,
+      "monthly_fees": 200,
+      "commute_minutes": 41,
+      "pets": false,
+      "elevator": true
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E21",
+    "title": "通勤与居住条件",
+    "text": "月租4800元，物业费200元/月。步行到地铁站8分钟，上班单程通勤35分钟。",
+    "expected_facts": {
+      "rent": 4800,
+      "monthly_fees": 200,
+      "commute_minutes": 35
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E22",
+    "title": "通勤与居住条件",
+    "text": "月租4800元，物业费200元/月。地铁通勤约1小时，无电梯。",
+    "expected_facts": {
+      "rent": 4800,
+      "monthly_fees": 200,
+      "commute_minutes": 60,
+      "elevator": false
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E23",
+    "title": "通勤与居住条件",
+    "text": "月租4800元，物业费200元/月。套内面积38㎡，有电梯，不能养宠物。",
+    "expected_facts": {
+      "rent": 4800,
+      "monthly_fees": 200,
+      "area": 38,
+      "elevator": true,
+      "pets": false
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  },
+  {
+    "id": "E24",
+    "title": "通勤与居住条件",
+    "text": "月租4800元，物业费200元/月。两室一厅，面积70平方米，通勤约50分钟，电梯房。",
+    "expected_facts": {
+      "rent": 4800,
+      "monthly_fees": 200,
+      "rooms": 2,
+      "area": 70,
+      "commute_minutes": 50,
+      "elevator": true
+    },
+    "expected_group_default": "pass",
+    "forbidden_facts": []
+  }
+]
