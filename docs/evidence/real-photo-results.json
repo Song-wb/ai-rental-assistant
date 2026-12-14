@@ -1,0 +1,1070 @@
+{
+  "sources": {
+    "0.jpg": {
+      "url": "https://unsplash.com/photos/a-bathroom-with-a-toilet-sink-and-shower-01ue9n5_4-I",
+      "sha256": "8f525b47376f23217dd50c30d2dcc312f42f8ece572b095c229dda61c07a8258"
+    },
+    "1.jpg": {
+      "url": "https://unsplash.com/photos/a-bathroom-with-a-sink-toilet-and-shower-b-ruEmtosg8",
+      "sha256": "ab6e280eee55046ff80970780de2304873c13b0febd9228cba4bb98a42ec5000"
+    },
+    "12.jpg": {
+      "url": "https://unsplash.com/photos/apartment-interior-with-view-of-trees-through-window-eD_4V4VOvS8",
+      "sha256": "17a24a988de87b7a1b08a0bbc3afbf825f19932df07d7f06535760811533abba"
+    },
+    "13.jpg": {
+      "url": "https://unsplash.com/photos/a-bright-empty-room-with-a-single-window-mAf42pnEis0",
+      "sha256": "3e3d771b0579edc4aad6edbf262f5673172ecfcb7c0f911acbc35a08a6a670d7"
+    },
+    "14.jpg": {
+      "url": "https://unsplash.com/photos/light-streams-through-sheer-curtains-in-a-room-cc_l1L3bsbU",
+      "sha256": "27d0e13a8e3e21da7ba4b2f8bdd79ac937605fa8b87ae5f2c22d84f44a344b27"
+    },
+    "2.jpg": {
+      "url": "https://unsplash.com/photos/a-bathroom-with-a-toilet-sink-and-shower-uGCNY5CSpPs",
+      "sha256": "89b43e1dd11842bd90c89930a02435cf5c110b3f53f05ab7a2bb8175183bff7c"
+    },
+    "3.jpg": {
+      "url": "https://unsplash.com/photos/a-kitchen-with-a-stove-sink-and-refrigerator-sk3bpMWLjFc",
+      "sha256": "427f76fc742f9d839d0aa1f9a012467bb748a11491caf23780716538f6c2d1d6"
+    }
+  },
+  "text": "整租，月租4500元，无额外固定月费，通勤约20分钟。步行五分钟可到超市。卧室朝向小区内部，不靠马路。",
+  "needs": [
+    {
+      "text": "附近有超市",
+      "dimension": "nearby",
+      "hard": false
+    },
+    {
+      "text": "卧室不临街",
+      "dimension": "environment",
+      "hard": false
+    },
+    {
+      "text": "有独立书房",
+      "dimension": "living",
+      "hard": false
+    }
+  ],
+  "runs": [
+    {
+      "photos": [
+        "0.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1141,
+          "completion_tokens": 290,
+          "total_tokens": 1431,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 757,
+          "estimated_cost_cny": 0.0038493599999999996
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "卧室朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "图片显示一间带玻璃淋浴房、壁挂马桶和洗手台的卫生间，墙面与地面为浅色瓷砖。",
+              "limitation": "仅能看到卫生间局部，无法判断排水、通风、热水供应及是否存在渗水痕迹。",
+              "question": "卫生间排水与通风是否正常，热水器位置与容量如何？",
+              "action": "现场打开水龙头与花洒观察水压与排水，检查墙角、地漏周边是否有渗水痕迹，并确认热水设备。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "淋浴",
+          "马桶",
+          "洗手",
+          "卫生间"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "1.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1661,
+          "completion_tokens": 295,
+          "total_tokens": 1956,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1149,
+          "estimated_cost_cny": 0.00467848
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "朝向小区内部",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "图片显示一间铺白色方砖的浴室，内有浴缸、白色马桶、带木纹柜的洗手台和一面镜子，地面为橙蓝花砖。",
+              "limitation": "图片只呈现浴室局部，无法判断热水供应、水压、通风、排水状况及是否存在渗漏。",
+              "question": "浴室的热水、水压和排水是否正常？是否有窗户或排风设备？",
+              "action": "现场打开热水与花洒测试水压和排水，检查排风口与墙角是否有水渍。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "浴缸",
+          "洗手",
+          "马桶"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "2.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1141,
+          "completion_tokens": 277,
+          "total_tokens": 1418,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 629,
+          "estimated_cost_cny": 0.00349448
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "朝向小区内部",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "图片显示一间带双台盆、镜柜、玻璃淋浴房和马桶的卫生间，墙面为浅色大理石纹理瓷砖。",
+              "limitation": "图片只呈现局部视角，无法判断卫生间是否有窗、通风情况、实际尺寸及是否属于本房源。",
+              "question": "该卫生间是否属于本房源，是否有可开启外窗或排风设施？",
+              "action": "现场核实卫生间归属、通风方式及实际尺寸。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "淋浴",
+          "马桶",
+          "台盆",
+          "卫生间"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "3.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1141,
+          "completion_tokens": 373,
+          "total_tokens": 1514,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 629,
+          "estimated_cost_cny": 0.00426248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "卧室朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "kitchen",
+              "severity": "low",
+              "observation": "厨房可见浅木色橱柜、黑色台面与防溅板、不锈钢灶具和抽油烟机，台面有刀架，右侧有冰箱。",
+              "limitation": "图片仅显示厨房局部，无法判断实际使用状况、通风、燃气类型及设备是否正常。",
+              "question": "灶具、抽油烟机和冰箱是否可正常使用？厨房是否有独立窗户或通风口？",
+              "action": "现场逐一试用灶具、抽油烟机和冰箱，并查看厨房通风条件。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "图片右侧可见通往客厅区域，客厅内有沙发、边柜和台灯。",
+              "limitation": "图片未显示卧室、书房及完整户型，无法确认房间数量和功能分区。",
+              "question": "房源包含几间卧室？是否有独立书房？",
+              "action": "现场查看完整户型，核对卧室和书房数量及位置。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "12.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1587,
+          "completion_tokens": 351,
+          "total_tokens": 1938,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1075,
+          "estimated_cost_cny": 0.0049784799999999995
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "卧室朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "medium",
+              "observation": "画面中室内整体偏暗，阳台方向可见窗外树木，地面有局部光斑。",
+              "limitation": "仅凭单张照片无法判断全天采光、朝向和窗外遮挡情况。",
+              "question": "该房间白天各时段采光如何，窗外树木是否长期遮挡？",
+              "action": "建议在不同时段实地查看，并向物业或邻居核实朝向与遮挡。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面可见阳台、窗帘、晾晒衣物、健身车、柜子和床/沙发等家具，未见独立书房。",
+              "limitation": "照片只覆盖局部空间，无法确认整套户型及是否存在独立书房。",
+              "question": "该房源是否有独立书房或可独立使用的房间？",
+              "action": "要求提供户型图并现场逐间核实。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "阳台",
+          "窗",
+          "树",
+          "晾"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "13.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1587,
+          "completion_tokens": 408,
+          "total_tokens": 1995,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1075,
+          "estimated_cost_cny": 0.005434479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面为一间空置房间，白色墙面、浅色地砖，靠墙有一扇窗，室内无家具。",
+              "limitation": "仅能看到单个房间的一角，无法判断整套户型、房间数量及是否存在独立书房。",
+              "question": "该房间在整套户型中属于卧室还是其他空间？整套是否有独立书房？",
+              "action": "索取户型图并现场逐间核实。"
+            },
+            {
+              "category": "orientation",
+              "severity": "low",
+              "observation": "窗外可见其他楼栋外立面，未见明显道路或车流。",
+              "limitation": "照片视角有限，无法确认窗户朝向及是否临街，也无法判断夜间噪音。",
+              "question": "该窗朝向哪一侧？窗外是否有道路？",
+              "action": "现场在不同时段查看窗外环境并核实朝向。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "窗外天空较亮，室内地面有反光。",
+              "limitation": "单张照片无法判断全天采光情况。",
+              "question": "该房间一天中的自然采光情况如何？",
+              "action": "现场在白天不同时段查看采光。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "窗",
+          "空置"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "14.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1687,
+          "completion_tokens": 366,
+          "total_tokens": 2053,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1175,
+          "estimated_cost_cny": 0.0052984799999999995
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "画面中可见大面积落地窗、白色纱帘和浅色木地板，窗外有高层建筑轮廓。",
+              "limitation": "仅凭单张照片无法判断房间朝向、全天采光情况，也无法确认窗外建筑与道路的实际距离。",
+              "question": "该窗户对应哪个房间、朝向如何？窗外是否临近道路？",
+              "action": "建议在不同时段实地查看采光，并到窗外一侧确认道路与噪音情况。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面左下角可见床或软包家具的一角及一个木纹柜体，地面铺有地毯。",
+              "limitation": "照片视角狭窄，无法判断房间整体布局、面积及是否存在独立书房。",
+              "question": "该房间是卧室还是其他空间？房源是否包含独立书房？",
+              "action": "建议索取户型图并实地逐间核对功能分区。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "窗",
+          "纱帘"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "3.jpg",
+        "1.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2106,
+          "completion_tokens": 386,
+          "total_tokens": 2492,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 1082,
+          "estimated_cost_cny": 0.00529296
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "kitchen",
+              "severity": "low",
+              "observation": "厨房可见浅木色橱柜、黑色台面、燃气灶、抽油烟机和冰箱，地面为浅色瓷砖。",
+              "limitation": "图片只显示厨房局部，无法判断实际尺寸、储物容量、设备是否可用及通风情况。",
+              "question": "厨房设备能否正常使用？储物空间实际有多大？",
+              "action": "现场逐一试用灶具、抽油烟机和冰箱，并测量台面与储物空间。"
+            },
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "卫生间可见白色墙砖、浴缸、淋浴花洒、洗手盆、马桶和木色浴室柜，地面为花砖。",
+              "limitation": "图片只显示卫生间局部，无法判断排水、通风、水压及是否存在渗水痕迹。",
+              "question": "卫生间排水和通风是否正常？水压是否稳定？",
+              "action": "现场打开水龙头和花洒检查水压与排水，查看排风口及墙角、接缝处。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ],
+        [
+          "浴缸",
+          "洗手",
+          "马桶",
+          "卫生间"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "0.jpg",
+        "13.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2032,
+          "completion_tokens": 441,
+          "total_tokens": 2473,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 1008,
+          "estimated_cost_cny": 0.00558496
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "卧室朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "卫生间内可见马桶、玻璃淋浴隔断、洗手台和镜柜，墙面与地面为浅色瓷砖。",
+              "limitation": "图片只显示局部空间，无法判断排水、通风、热水供应及实际使用状况。",
+              "question": "卫生间排水和热水是否正常？淋浴隔断是否完好？",
+              "action": "现场打开水龙头和花洒测试水压与排水，检查隔断密封和通风情况。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "第二张图为空房间，有白色墙面、浅色地砖和一扇窗，窗外可见其他楼栋。",
+              "limitation": "图片未显示房间尺寸、门的位置及与其他空间的关系，无法确认是否为卧室或书房。",
+              "question": "该房间的具体用途和面积是多少？",
+              "action": "现场测量房间尺寸并核对户型图。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "第二张图窗外可见其他楼栋，室内墙面和地面较亮。",
+              "limitation": "单张照片无法判断全天采光、朝向及遮挡情况。",
+              "question": "该房间的实际朝向和不同时段采光如何？",
+              "action": "在不同时段现场查看采光，并核对窗户朝向。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "淋浴",
+          "马桶",
+          "洗手",
+          "卫生间"
+        ],
+        [
+          "窗",
+          "空房"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "photos": [
+        "12.jpg",
+        "2.jpg",
+        "3.jpg"
+      ],
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2477,
+          "completion_tokens": 524,
+          "total_tokens": 3001,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 941,
+          "estimated_cost_cny": 0.006135440000000001
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 20.0,
+              "excerpt": "通勤约20分钟"
+            },
+            {
+              "field": "location",
+              "value": "步行五分钟可到超市",
+              "excerpt": "步行五分钟可到超市"
+            },
+            {
+              "field": "orientation",
+              "value": "朝向小区内部，不靠马路",
+              "excerpt": "卧室朝向小区内部，不靠马路"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行五分钟可到超市。"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": true,
+              "excerpt": "卧室朝向小区内部，不靠马路。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "medium",
+              "observation": "图1室内整体偏暗，阳台外可见树木，室内地面有局部光斑。",
+              "limitation": "仅凭单张照片无法判断全天采光、朝向和窗外遮挡情况。",
+              "question": "该房间全天采光如何，窗外树木是否长期遮挡？",
+              "action": "建议在不同时段现场查看采光，并核实窗外遮挡。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "图1可见床、沙发、健身车、窗帘和阳台推拉门，未见独立书房或书桌。",
+              "limitation": "照片只显示局部空间，无法确认整套户型及是否存在独立书房。",
+              "question": "该房源是否有独立书房或可作书房的房间？",
+              "action": "现场核对户型图和各房间用途。"
+            },
+            {
+              "category": "condition",
+              "severity": "low",
+              "observation": "图1阳台玻璃和窗框可见反光与污渍，室内物品较多。",
+              "limitation": "照片无法判断玻璃污渍是否可清洁，也不能据此判断漏水或发霉。",
+              "question": "阳台玻璃和窗框的清洁及密封状况如何？",
+              "action": "现场检查窗户密封、清洁和阳台排水情况。"
+            },
+            {
+              "category": "amenities",
+              "severity": "low",
+              "observation": "图2为卫生间，可见双台盆、镜柜、马桶和玻璃淋浴间；图3为厨房，可见灶台、抽油烟机、冰箱和橱柜。",
+              "limitation": "照片无法确认这些设施是否正常使用、是否包含在租赁范围内。",
+              "question": "图中卫生间和厨房设施是否均可正常使用并随房出租？",
+              "action": "现场逐项试用并核对设施清单。"
+            }
+          ]
+        }
+      },
+      "has_action": true,
+      "scene_terms": [
+        [
+          "阳台",
+          "窗",
+          "树"
+        ],
+        [
+          "淋浴",
+          "马桶",
+          "台盆",
+          "卫生间"
+        ],
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ]
+      ],
+      "answers": [
+        true,
+        true,
+        null
+      ]
+    }
+  ]
+}

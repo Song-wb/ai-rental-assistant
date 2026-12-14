@@ -1,6 +1,6 @@
 """Controlled sample listings. Numbers are chosen so the commute-weight demo is visible."""
 
-SAMPLE_PREFERENCE = {
+LEGACY_PREFERENCE = {
     "budget": 8000,
     "commute_limit_minutes": 40,
     "lease_type": "either",
@@ -14,7 +14,17 @@ SAMPLE_PREFERENCE = {
     "weights": {"cost": 0.35, "commute": 0.35, "living": 0.20, "amenities": 0.10},
 }
 
-COMMUTE_WEIGHTS = {"cost": 0.15, "commute": 0.70, "living": 0.10, "amenities": 0.05}
+LEGACY_COMMUTE_WEIGHTS = {"cost": 0.15, "commute": 0.70, "living": 0.10, "amenities": 0.05}
+
+SAMPLE_PREFERENCE = {
+    **LEGACY_PREFERENCE,
+    "weights": dict.fromkeys(("cost", "commute", "living", "nearby", "environment"), 1),
+    "needs": [
+        {"text": "附近有超市", "dimension": "nearby", "hard": False},
+        {"text": "卧室不临街", "dimension": "environment", "hard": False},
+    ],
+}
+COMMUTE_WEIGHTS = {**SAMPLE_PREFERENCE["weights"], "commute": 4}
 
 LISTINGS = [
     {
@@ -28,6 +38,8 @@ LISTINGS = [
 可养宠物。家电有洗衣机、空调、冰箱。
 通勤约50分钟。
 文案称南北通透、采光极好。
+配图为公开室内实拍示例。
+附近有超市，卧室不临街。
 来源：课程合成样例，不是真实挂牌。
 """,
     },
@@ -41,6 +53,7 @@ LISTINGS = [
 月租4500元，无额外固定月费，押金4500元，押一付一。
 不可养宠物。家电有空调，没有洗衣机。
 通勤约20分钟。
+附近有超市，卧室不临街。
 来源：课程合成样例，不是真实挂牌。
 """,
     },
@@ -54,6 +67,7 @@ LISTINGS = [
 月租5000元，水电费另计，金额未写。押金5000元。
 可养宠物。家电有洗衣机、空调。
 通勤约30分钟。
+附近有超市，卧室不临街。
 来源：课程合成样例，不是真实挂牌。
 """,
     },
@@ -67,6 +81,7 @@ LISTINGS = [
 月租13000元，物业费已含，押金13000元，押一付一。
 可养宠物。家电有洗衣机、空调、洗碗机。
 通勤约15分钟。
+附近有超市，卧室不临街。
 来源：课程合成样例，不是真实挂牌。
 """,
     },

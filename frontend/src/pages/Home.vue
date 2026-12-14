@@ -1,51 +1,97 @@
 <template>
-  <section class="hero">
-    <p class="meta">课程实践 · 智能助理</p>
-    <h1>把房源资料整理成能核对的比较。</h1>
-    <p class="lede">
-      粘贴描述、上传图片，先区分来源陈述和现场核实，再按你的预算和通勤做可复现的比较。模型负责摘录和提问，不负责给房子排名。
+  <div class="home-wrap">
+    <Teleport to="#project-actions">
+      <button class="sample-link" :disabled="busy" @click="sample">
+        <Icon name="layers" :size="19" />{{ busy && !creating ? "导入中…" : "导入示例" }}
+      </button>
+    </Teleport>
+    <header class="page-head directory-head">
+      <h1>我的项目</h1>
+      <div v-if="items.length" class="directory-tools">
+        <label class="search">
+          <Icon name="search" :size="19" />
+          <input v-model="query" type="search" aria-label="搜索项目或城市" placeholder="搜索项目或城市" />
+        </label>
+      </div>
+      <button v-if="items.length" class="btn btn-primary" :disabled="busy" @click="creating = true">
+        <Icon name="plus" />新建项目
+      </button>
+    </header>
+    <p v-if="error && !creating" class="alert error" role="alert">
+      {{ error }} <button v-if="!loaded" class="link-btn" @click="load">重试</button>
     </p>
-  </section>
-  <div class="grid" style="margin-top: 28px">
-    <section class="panel">
-      <h2>新建一次选房</h2>
-      <label>项目名称<input v-model="name" placeholder="例如：毕业前在学校附近租房" /></label>
-      <label>城市<input v-model="city" placeholder="上海" /></label>
-      <p v-if="error" class="error">{{ error }}</p>
-      <div class="row">
-        <button class="primary" :disabled="busy" @click="create">创建项目</button>
-        <button class="ghost" :disabled="busy" @click="sample">打开课程样例</button>
-      </div>
-      <p class="small">样例是四套合成房源，用来演示完整、缺费用、超预算，以及通勤权重改变后的排序。</p>
-    </section>
-    <section>
-      <h2 class="section-title">已有项目</h2>
-      <div v-if="!items.length" class="panel small">还没有项目。可以新建，也可以直接打开课程样例。</div>
-      <div class="projects">
-        <router-link v-for="item in items" :key="item.id" class="project-link" :to="`/p/${item.id}`">
-          <strong>{{ item.name }}</strong>
-          <span class="meta">{{ item.city || "未填城市" }} · {{ item.listing_count }} 套房源</span>
-        </router-link>
+
+    <Panel v-if="creating" title="新建项目" :busy="busy" :error="error" @close="creating = false; error = ''">
+      <form @submit.prevent="create">
+        <label class="field">项目名称<input v-model.trim="name" required maxlength="200" autofocus placeholder="例如，在学校附近租房" /></label>
+        <label class="field">城市<input v-model.trim="city" placeholder="上海" /></label>
+        <button class="btn btn-primary btn-block" :disabled="busy || !name.trim()">{{ busy ? "创建中…" : "创建项目" }}</button>
+      </form>
+    </Panel>
+
+    <p v-if="!loaded && !error" role="status" class="muted">正在加载项目…</p>
+    <section v-else-if="loaded && !items.length" class="start-project">
+      <div>
+        <h2>开始第一次选房</h2>
+        <p>看房前筛选房源，看房后补充实情再比较。</p>
+        <button class="btn btn-primary" :disabled="busy" @click="creating = true"><Icon name="plus" />新建项目</button>
       </div>
     </section>
+    <div v-else-if="items.length && !projects.length" class="empty" role="status">
+      没有匹配的项目。<button class="link-btn" @click="query = ''">清除搜索</button>
+    </div>
+    <div v-else-if="projects.length" class="project-index">
+      <router-link v-for="item in projects" :key="item.id" class="project-link"
+        :to="'/p/' + item.id" :title="item.name" :aria-label="item.name + '，' + item.listing_count + ' 套房源'">
+        <strong class="project-name">{{ projectTitle(item.name) }}</strong>
+        <span v-if="item.city" class="city"><Icon name="pin" :size="17" />{{ item.city }}</span>
+        <span class="listing-count">{{ item.listing_count }} 套房源</span>
+        <Icon name="chevron" class="project-arrow" :size="19" />
+      </router-link>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+import Panel from "../Panel.vue";
+import Icon from "../Icon.vue";
 import { api } from "../api";
+import { projectTitle } from "../projectTitle";
 
+interface ProjectItem {
+  id: string;
+  name: string;
+  city: string;
+  listing_count: number;
+}
+const query = ref("");
 const router = useRouter();
-const items = ref<any[]>([]);
+const creating = ref(false);
+const loaded = ref(false);
+const items = ref<ProjectItem[]>([]);
 const name = ref("");
 const city = ref("上海");
 const error = ref("");
 const busy = ref(false);
 
+const projects = computed(() => {
+  const q = query.value.trim().toLowerCase();
+  if (!q) return items.value;
+  return items.value.filter(item => [item.name, item.city, projectTitle(item.name)]
+    .some(value => value?.toLowerCase().includes(q)));
+});
+
 async function load() {
-  const data = await api<{ items: any[] }>("/api/v1/projects");
-  items.value = data.items;
+  error.value = "";
+  try {
+    const data = await api<{ items: ProjectItem[] }>("/api/v1/projects");
+    items.value = data.items;
+    loaded.value = true;
+  } catch (err: any) {
+    error.value = err.message;
+  }
 }
 
 async function create() {

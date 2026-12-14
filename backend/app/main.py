@@ -33,7 +33,10 @@ from app.service import (
     listing_detail,
     patch_checklist,
     patch_listing,
+    preview_fees,
+    project_telemetry,
     recover_jobs,
+    render_checklist_markdown,
     report_public,
     run_analysis_job,
     save_image,
@@ -49,9 +52,20 @@ class ProjectIn(BaseModel):
     city: str = ""
 
 
+class NeedIn(BaseModel):
+    text: str = Field(min_length=1, max_length=80)
+    dimension: str
+    hard: bool = False
+
+
 class PreferenceIn(BaseModel):
+    needs: List[NeedIn] = Field(default_factory=list, max_length=20)
+    elevator_hard: bool = False
+    levels: Optional[Dict[str, int]] = None
     budget: float
     commute_limit_minutes: float
+    commute_hard: bool = False
+    prefer_savings: bool = False
     lease_type: str = "either"
     lease_hard: bool = False
     min_rooms: Optional[int] = None
@@ -173,6 +187,11 @@ def get_project(project_id: str, request: Request, db: Session = Depends(get_db)
     return board(db, project_id, current_settings(request))
 
 
+@app.get("/api/v1/projects/{project_id}/telemetry")
+def get_telemetry(project_id: str, request: Request, db: Session = Depends(get_db)):
+    return project_telemetry(db, project_id, current_settings(request))
+
+
 @app.put("/api/v1/projects/{project_id}/preferences")
 def put_preference(project_id: str, body: PreferenceIn, db: Session = Depends(get_db)):
     return save_preference(db, project_id, body.model_dump())
@@ -196,6 +215,11 @@ def post_report(project_id: str, body: IdsIn, request: Request, db: Session = De
 @app.get("/api/v1/listings/{listing_id}")
 def get_listing(listing_id: str, request: Request, db: Session = Depends(get_db)):
     return listing_detail(db, listing_id, current_settings(request))
+
+
+@app.get("/api/v1/listings/{listing_id}/fee-preview")
+def get_fee_preview(listing_id: str, monthly_fees: float, db: Session = Depends(get_db)):
+    return preview_fees(db, listing_id, monthly_fees)
 
 
 @app.patch("/api/v1/listings/{listing_id}")
@@ -242,6 +266,16 @@ def get_checklist(listing_id: str, db: Session = Depends(get_db)):
     return {"items": checklist(db, listing_id)}
 
 
+@app.get("/api/v1/listings/{listing_id}/checklist/export")
+def export_checklist(listing_id: str, db: Session = Depends(get_db)):
+    content = render_checklist_markdown(db, listing_id)
+    return PlainTextResponse(
+        content,
+        media_type="text/markdown; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=checklist.md"},
+    )
+
+
 @app.patch("/api/v1/checklist-items/{item_id}")
 def update_check(item_id: str, body: CheckIn, db: Session = Depends(get_db)):
     return patch_checklist(db, item_id, body.result_status, body.note)
@@ -271,6 +305,14 @@ def export_report(report_id: str, db: Session = Depends(get_db)):
 def read_source(source_id: str, request: Request, db: Session = Depends(get_db)):
     path = source_file(db, source_id, current_settings(request))
     return FileResponse(path, media_type="image/jpeg")
+
+
+@app.get("/slides")
+def serve_slides():
+    slides_path = ROOT / "docs" / "presentation" / "index.html"
+    if not slides_path.exists():
+        raise AppError("找不到汇报幻灯片文件", 404)
+    return FileResponse(slides_path, media_type="text/html; charset=utf-8")
 
 
 # placeholder removed

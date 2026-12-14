@@ -1,0 +1,3532 @@
+{
+  "cases": [
+    {
+      "id": "P01",
+      "photos": [
+        "0.jpg"
+      ],
+      "group": "pass",
+      "study": true,
+      "text": "月租6800元，物业费每月200元。朝南两居，另有独立书房，步行约五分钟到超市。"
+    },
+    {
+      "id": "P02",
+      "photos": [
+        "1.jpg"
+      ],
+      "group": "review",
+      "study": null,
+      "text": "整租月租5300元，另收固定物业费，金额待问。卫生间有浴缸。"
+    },
+    {
+      "id": "P03",
+      "photos": [
+        "2.jpg"
+      ],
+      "group": "fail",
+      "study": true,
+      "text": "三居室，租金每月8200元，物业费已含。另配独立书房，主卫干湿分离，押一付三。"
+    },
+    {
+      "id": "P04",
+      "photos": [
+        "3.jpg"
+      ],
+      "group": "review",
+      "study": null,
+      "text": "月租6400元。每月还要交固定服务费，具体金额面议。可以做饭，厨房有窗。"
+    },
+    {
+      "id": "P05",
+      "photos": [
+        "12.jpg"
+      ],
+      "group": "fail",
+      "study": true,
+      "text": "整租，月租7800元，物业费每月260元。客厅带阳台，有一间带门的独立书房。"
+    },
+    {
+      "id": "P06",
+      "photos": [
+        "13.jpg"
+      ],
+      "group": "pass",
+      "study": false,
+      "text": "月租4500元，无额外固定月费。空房交付，没有单独的书房，租客可自带家具。"
+    },
+    {
+      "id": "P07",
+      "photos": [
+        "14.jpg"
+      ],
+      "group": "fail",
+      "study": false,
+      "text": "月租7990元，另交每月50元固定网费。没有独立书房。白天可以预约看房。"
+    },
+    {
+      "id": "P08",
+      "photos": [
+        "20.jpg"
+      ],
+      "group": "pass",
+      "study": null,
+      "text": "朝南卧室，配床和衣柜。月租5200元，物业费已含，押金5200元。"
+    },
+    {
+      "id": "P09",
+      "photos": [
+        "21.jpg"
+      ],
+      "group": "review",
+      "study": true,
+      "text": "整套出租，每月7600元，物业费另计，尚未报价。有独立书房，可放两张办公桌。"
+    },
+    {
+      "id": "P10",
+      "photos": [
+        "22.jpg"
+      ],
+      "group": "pass",
+      "study": null,
+      "text": "月租7900元，每月固定物业费100元。主卧窗户朝南，免中介费。"
+    },
+    {
+      "id": "P11",
+      "photos": [
+        "24.jpg"
+      ],
+      "group": "fail",
+      "study": false,
+      "text": "客厅有沙发，开放式厨房，没有书房。月租9300元，其他收费另谈。"
+    },
+    {
+      "id": "P12",
+      "photos": [
+        "25.jpg"
+      ],
+      "group": "review",
+      "study": false,
+      "text": "一室一厅，月租5100元，每月另收管理费，金额未定。没有独立书房。"
+    },
+    {
+      "id": "P13",
+      "photos": [
+        "28.jpg"
+      ],
+      "group": "review",
+      "study": true,
+      "text": "月租7400元，固定网费另付，金额未写。有独立书房，洗衣机在单独的洗衣区。"
+    },
+    {
+      "id": "P14",
+      "photos": [
+        "29.jpg"
+      ],
+      "group": "pass",
+      "study": false,
+      "text": "整租两室，6500元一个月，物业费全含。没有书房，洗衣区配洗衣机。"
+    },
+    {
+      "id": "P15",
+      "photos": [
+        "32.jpg"
+      ],
+      "group": "fail",
+      "study": null,
+      "text": "月租8600元，物业费已含。电脑桌和显示器可留用，租期一年。"
+    },
+    {
+      "id": "P16",
+      "photos": [
+        "33.jpg"
+      ],
+      "group": "fail",
+      "study": false,
+      "text": "月租8800元，无额外固定月费。办公桌放在卧室，没有独立书房。"
+    },
+    {
+      "id": "P17",
+      "photos": [
+        "36.jpg"
+      ],
+      "group": "review",
+      "study": null,
+      "text": "整租每月6200元，物业费单独按月支付，数额待确认。阳台允许摆放花盆。"
+    },
+    {
+      "id": "P18",
+      "photos": [
+        "37.jpg"
+      ],
+      "group": "pass",
+      "study": true,
+      "text": "高层两居，另设一间独立书房，月租6900元，固定物业费每月150元。"
+    },
+    {
+      "id": "P19",
+      "photos": [
+        "32.jpg",
+        "20.jpg"
+      ],
+      "group": "pass",
+      "study": null,
+      "text": "月租6000元，物业费已含，押一付一。照片中的桌椅可留下，电脑由原租客带走。"
+    },
+    {
+      "id": "P20",
+      "photos": [
+        "33.jpg",
+        "25.jpg"
+      ],
+      "group": "review",
+      "study": false,
+      "text": "月租4900元，每月固定服务费另算，金额没定。没有独立书房，书桌在客厅。"
+    },
+    {
+      "id": "P21",
+      "photos": [
+        "37.jpg",
+        "21.jpg"
+      ],
+      "group": "fail",
+      "study": true,
+      "text": "带独立书房的两居，月租8000元，另收每月固定物业费80元，南向有阳台。"
+    },
+    {
+      "id": "P22",
+      "photos": [
+        "3.jpg",
+        "24.jpg"
+      ],
+      "group": "review",
+      "study": true,
+      "text": "月租5700元，固定物业费另交，金额不详。客厅连厨房，另有独立书房。"
+    },
+    {
+      "id": "P23",
+      "photos": [
+        "29.jpg",
+        "1.jpg"
+      ],
+      "group": "pass",
+      "study": false,
+      "text": "月租5800元，无额外固定月费。只收一次中介费1500元。卫生间带浴缸，没有独立书房。"
+    },
+    {
+      "id": "P24",
+      "photos": [
+        "12.jpg",
+        "14.jpg"
+      ],
+      "group": "fail",
+      "study": null,
+      "text": "月租8100元，物业费每月120元。窗外能看到绿化，房东称全天采光好。"
+    },
+    {
+      "id": "P25",
+      "photos": [
+        "3.jpg",
+        "13.jpg"
+      ],
+      "group": "fail",
+      "study": false,
+      "text": "两居室月租7800元，每月物业费300元。家具可谈，厨房能做饭，不带独立书房。"
+    },
+    {
+      "id": "P26",
+      "photos": [
+        "0.jpg",
+        "28.jpg"
+      ],
+      "group": "pass",
+      "study": true,
+      "text": "有一间独立书房，洗衣区在卫生间外。月租7200元，物业费已含，按用量支付水电。"
+    },
+    {
+      "id": "P27",
+      "photos": [
+        "36.jpg",
+        "22.jpg"
+      ],
+      "group": "review",
+      "study": null,
+      "text": "月租8000元，另付一笔固定月费，数额未写明。次卧带小阳台，家具可以搬走。"
+    },
+    {
+      "id": "P28",
+      "photos": [
+        "21.jpg",
+        "2.jpg"
+      ],
+      "group": "pass",
+      "study": false,
+      "text": "月租8000元，没有其他固定月费。双台盆卫生间，两间卧室，未设置独立书房。"
+    },
+    {
+      "id": "P29",
+      "photos": [
+        "32.jpg",
+        "24.jpg"
+      ],
+      "group": "fail",
+      "study": null,
+      "text": "月租8500元。物业费由房东承担，租客自付电费。客厅有办公桌。"
+    },
+    {
+      "id": "P30",
+      "photos": [
+        "25.jpg",
+        "37.jpg"
+      ],
+      "group": "review",
+      "study": true,
+      "text": "整租月租6600元，固定物业费的金额待问。客厅有阳台，走廊尽头是独立书房。"
+    },
+    {
+      "id": "P31",
+      "photos": [
+        "13.jpg",
+        "3.jpg",
+        "0.jpg"
+      ],
+      "group": "review",
+      "study": false,
+      "text": "整租月租4200元，管理费每月另交，金额待确认。空房，无独立书房，厨房配灶具。"
+    },
+    {
+      "id": "P32",
+      "photos": [
+        "20.jpg",
+        "29.jpg",
+        "36.jpg"
+      ],
+      "group": "fail",
+      "study": true,
+      "text": "租金每月9000元，物业费已含。主卧外另配独立书房，阳台可晾衣。"
+    },
+    {
+      "id": "P33",
+      "photos": [
+        "14.jpg",
+        "25.jpg",
+        "1.jpg"
+      ],
+      "group": "pass",
+      "study": null,
+      "text": "月租7400元，每月固定物业费250元。押金14800元，卧室有窗，卫生间带浴缸。"
+    },
+    {
+      "id": "P34",
+      "photos": [
+        "33.jpg",
+        "22.jpg",
+        "28.jpg"
+      ],
+      "group": "fail",
+      "study": null,
+      "text": "月租7950元，每月物业费100元。全屋配家具，留一套办公桌椅，带洗衣机。"
+    },
+    {
+      "id": "P35",
+      "photos": [
+        "21.jpg",
+        "24.jpg",
+        "2.jpg"
+      ],
+      "group": "pass",
+      "study": true,
+      "text": "月租5500元，物业费已含。一室一厅外加独立书房，客厅有沙发，步行到地铁站。"
+    },
+    {
+      "id": "P36",
+      "photos": [
+        "12.jpg",
+        "32.jpg",
+        "3.jpg"
+      ],
+      "group": "review",
+      "study": false,
+      "text": "整租月租6800元，固定网费每月另付，金额待问。没有独立书房，居家办公用客厅的桌子。"
+    }
+  ],
+  "needs": [
+    {
+      "text": "附近有超市",
+      "dimension": "nearby",
+      "hard": false
+    },
+    {
+      "text": "卧室不临街",
+      "dimension": "environment",
+      "hard": false
+    },
+    {
+      "text": "有独立书房",
+      "dimension": "living",
+      "hard": false
+    }
+  ],
+  "budget": 8000,
+  "targets": {
+    "0": [
+      "淋浴",
+      "花洒",
+      "马桶",
+      "坐便",
+      "洗手",
+      "卫浴",
+      "卫生间"
+    ],
+    "1": [
+      "浴缸",
+      "浴帘",
+      "洗手",
+      "马桶",
+      "卫浴",
+      "卫生间"
+    ],
+    "2": [
+      "淋浴",
+      "花洒",
+      "马桶",
+      "坐便",
+      "台盆",
+      "卫浴",
+      "卫生间"
+    ],
+    "3": [
+      "厨房",
+      "灶",
+      "油烟机",
+      "橱柜",
+      "烤箱"
+    ],
+    "12": [
+      "阳台",
+      "窗",
+      "树",
+      "晾",
+      "绿植"
+    ],
+    "13": [
+      "窗",
+      "空房",
+      "空置",
+      "空屋"
+    ],
+    "14": [
+      "窗",
+      "纱帘",
+      "落地帘"
+    ],
+    "20": [
+      "床头",
+      "床铺",
+      "卧室",
+      "枕头",
+      "双人床",
+      "床具",
+      "床单"
+    ],
+    "21": [
+      "床头",
+      "床铺",
+      "卧室",
+      "枕头",
+      "双人床",
+      "床具",
+      "床单"
+    ],
+    "22": [
+      "床头",
+      "床铺",
+      "卧室",
+      "枕头",
+      "双人床",
+      "床具",
+      "床单"
+    ],
+    "24": [
+      "客厅",
+      "沙发",
+      "茶几"
+    ],
+    "25": [
+      "客厅",
+      "沙发",
+      "茶几"
+    ],
+    "28": [
+      "洗衣",
+      "滚筒",
+      "烘干机"
+    ],
+    "29": [
+      "洗衣",
+      "滚筒",
+      "烘干机"
+    ],
+    "32": [
+      "书桌",
+      "电脑",
+      "显示器",
+      "办公桌",
+      "工作台",
+      "工作区"
+    ],
+    "33": [
+      "书桌",
+      "电脑",
+      "显示器",
+      "办公桌",
+      "工作台",
+      "工作区"
+    ],
+    "36": [
+      "阳台",
+      "露台",
+      "护栏",
+      "栏杆"
+    ],
+    "37": [
+      "阳台",
+      "露台",
+      "护栏",
+      "栏杆"
+    ]
+  },
+  "sources": {
+    "0.jpg": {
+      "url": "https://unsplash.com/photos/a-bathroom-with-a-toilet-sink-and-shower-01ue9n5_4-I",
+      "sha256": "8f525b47376f23217dd50c30d2dcc312f42f8ece572b095c229dda61c07a8258"
+    },
+    "1.jpg": {
+      "url": "https://unsplash.com/photos/a-bathroom-with-a-sink-toilet-and-shower-b-ruEmtosg8",
+      "sha256": "ab6e280eee55046ff80970780de2304873c13b0febd9228cba4bb98a42ec5000"
+    },
+    "12.jpg": {
+      "url": "https://unsplash.com/photos/apartment-interior-with-view-of-trees-through-window-eD_4V4VOvS8",
+      "sha256": "17a24a988de87b7a1b08a0bbc3afbf825f19932df07d7f06535760811533abba"
+    },
+    "13.jpg": {
+      "url": "https://unsplash.com/photos/a-bright-empty-room-with-a-single-window-mAf42pnEis0",
+      "sha256": "3e3d771b0579edc4aad6edbf262f5673172ecfcb7c0f911acbc35a08a6a670d7"
+    },
+    "14.jpg": {
+      "url": "https://unsplash.com/photos/light-streams-through-sheer-curtains-in-a-room-cc_l1L3bsbU",
+      "sha256": "27d0e13a8e3e21da7ba4b2f8bdd79ac937605fa8b87ae5f2c22d84f44a344b27"
+    },
+    "2.jpg": {
+      "url": "https://unsplash.com/photos/a-bathroom-with-a-toilet-sink-and-shower-uGCNY5CSpPs",
+      "sha256": "89b43e1dd11842bd90c89930a02435cf5c110b3f53f05ab7a2bb8175183bff7c"
+    },
+    "20.jpg": {
+      "url": "https://unsplash.com/photos/a-bedroom-with-a-bed-and-a-night-stand-ZwTh4VjHB5A",
+      "sha256": "bfa89570ac76f9f4e6fd1b174d704266d0e1e9e7c6f8465ff6a506a1f22cb198"
+    },
+    "21.jpg": {
+      "url": "https://unsplash.com/photos/a-bedroom-with-a-bed-and-a-night-stand-yfYN_AqmEQ4",
+      "sha256": "da44ce1181df943f0ca2e92c5bd8cb07fc2e4c1dc03541b8f3c54c70be1f3f06"
+    },
+    "22.jpg": {
+      "url": "https://unsplash.com/photos/a-bedroom-with-a-bed-nightstand-and-lamp-pI3xSWs2oBU",
+      "sha256": "692542a967503aa6b745f747f8ec1f891f7ebd36d3c567be71a0e7db6a36c9a3"
+    },
+    "24.jpg": {
+      "url": "https://unsplash.com/photos/a-living-room-with-a-couch-and-a-coffee-table-Xm05JhDvNVk",
+      "sha256": "73b867fb7a2a5c0d54b3eaedc79d7f8483e857e1dbe923796220a03358572c7f"
+    },
+    "25.jpg": {
+      "url": "https://unsplash.com/photos/a-living-room-with-a-couch-and-coffee-table-Y3wxiPsvxeI",
+      "sha256": "1a3445aab358ed2b21d70177c1468606f88ccab47d4994b630b680337c00bed9"
+    },
+    "28.jpg": {
+      "url": "https://unsplash.com/photos/a-washer-and-dryer-in-a-small-room-xKZWuQGHhDY",
+      "sha256": "ae3da80cdf820f7906b6dd1385fcc08e5c83e4ea0f14fc4927e5e66372bfa996"
+    },
+    "29.jpg": {
+      "url": "https://unsplash.com/photos/a-laundry-room-with-a-washer-and-dryer-UdeE15v7SZc",
+      "sha256": "80e9e2d7a8c262911a349a33aebe5066a176b277c6d9f4add9495996a81c48d4"
+    },
+    "3.jpg": {
+      "url": "https://unsplash.com/photos/a-kitchen-with-a-stove-sink-and-refrigerator-sk3bpMWLjFc",
+      "sha256": "427f76fc742f9d839d0aa1f9a012467bb748a11491caf23780716538f6c2d1d6"
+    },
+    "32.jpg": {
+      "url": "https://unsplash.com/photos/a-desk-with-a-computer-and-a-chair-zYrzrhyA0xo",
+      "sha256": "14bd383475dbd660ebecdc4bd0cf717325bc123298bf826618eb7fc200cb5ba7"
+    },
+    "33.jpg": {
+      "url": "https://unsplash.com/photos/a-desk-with-a-computer-and-chair-in-a-room-tOEoam0-aQw",
+      "sha256": "164a91fa1589e3b2963437d9e999f10cb571b57a638dbe03aafd1320adc8aafc"
+    },
+    "36.jpg": {
+      "url": "https://unsplash.com/photos/a-small-balcony-with-a-table-and-chairs-bmC3ps4i3X4",
+      "sha256": "8cc6ffe1de629e310e442c04e00f7d6ebb07e14286c7ce9a38325fe3db76a61f"
+    },
+    "37.jpg": {
+      "url": "https://unsplash.com/photos/small-balcony-with-white-chair-near-city-buildings-during-daytime-CRTuYvjuwg8",
+      "sha256": "b267e87440110ced80e5d435d297076e7738bd2531f6047ff7e4ad993a17dbfa"
+    }
+  },
+  "runs": [
+    {
+      "id": "P01",
+      "group": "pass",
+      "study": true,
+      "scene_terms": [
+        [
+          "淋浴",
+          "马桶",
+          "洗手",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1132,
+          "completion_tokens": 266,
+          "total_tokens": 1398,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 620,
+          "estimated_cost_cny": 0.00338848
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 6800.0,
+              "excerpt": "月租6800元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 200.0,
+              "excerpt": "物业费每月200元"
+            },
+            {
+              "field": "layout",
+              "value": "两居",
+              "excerpt": "朝南两居"
+            },
+            {
+              "field": "orientation",
+              "value": "朝南",
+              "excerpt": "朝南两居"
+            },
+            {
+              "field": "commute_minutes",
+              "value": 5.0,
+              "excerpt": "步行约五分钟到超市"
+            },
+            {
+              "field": "commute_mode",
+              "value": "步行",
+              "excerpt": "步行约五分钟到超市"
+            },
+            {
+              "field": "need_59021006a18d607d643f2ed12c6039c9",
+              "value": true,
+              "excerpt": "步行约五分钟到超市"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "另有独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "图片显示一间带玻璃淋浴房、壁挂式马桶和洗手台的卫生间，墙面与地面为浅色瓷砖。",
+              "limitation": "仅能看到卫生间局部，无法判断排水、通风、防水及实际使用状况。",
+              "question": "卫生间排水与通风是否正常？淋浴房是否有渗水痕迹？",
+              "action": "现场查看卫生间地面、墙角及淋浴房密封处，并测试排水与排风。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "group": "review",
+      "study": null,
+      "scene_terms": [
+        [
+          "浴缸",
+          "洗手",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1648,
+          "completion_tokens": 175,
+          "total_tokens": 1823,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1136,
+          "estimated_cost_cny": 0.00369248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 5300.0,
+              "excerpt": "整租月租5300元"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租月租5300元"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "浴缸"
+              ],
+              "excerpt": "卫生间有浴缸。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "图片显示卫生间内有浴缸、淋浴花洒、白色瓷砖墙面和洗手台。",
+              "limitation": "图片只展示卫生间局部，无法判断浴缸实际使用状态、排水情况或是否存在渗水。",
+              "question": "浴缸和淋浴设施目前是否可正常使用？",
+              "action": "现场打开水龙头和花洒，检查排水、水压及浴缸周边是否有渗水痕迹。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "group": "fail",
+      "study": true,
+      "scene_terms": [
+        [
+          "淋浴",
+          "马桶",
+          "台盆",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1136,
+          "completion_tokens": 231,
+          "total_tokens": 1367,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 624,
+          "estimated_cost_cny": 0.00311648
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 8200.0,
+              "excerpt": "租金每月8200元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费已含"
+            },
+            {
+              "field": "layout",
+              "value": "三居室",
+              "excerpt": "三居室"
+            },
+            {
+              "field": "rooms",
+              "value": 3,
+              "excerpt": "三居室"
+            },
+            {
+              "field": "payment",
+              "value": "押一付三",
+              "excerpt": "押一付三"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "另配独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "图片显示卫生间内设有双台盆、镜柜、玻璃淋浴房和马桶，墙面与地面为浅色石材纹理瓷砖。",
+              "limitation": "图片仅展示卫生间局部，无法判断其他房间状况、实际面积、通风与防水情况。",
+              "question": "卫生间是否为房源正文所述的主卫？淋浴区防水与排水是否正常？",
+              "action": "现场查看卫生间防水、排水与通风，并核对主卫与客卫配置。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "group": "review",
+      "study": null,
+      "scene_terms": [
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1130,
+          "completion_tokens": 222,
+          "total_tokens": 1352,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 618,
+          "estimated_cost_cny": 0.00303248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 6400.0,
+              "excerpt": "月租6400元"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "可以做饭",
+                "厨房有窗"
+              ],
+              "excerpt": "可以做饭，厨房有窗"
+            }
+          ],
+          "observations": [
+            {
+              "category": "kitchen",
+              "severity": "low",
+              "observation": "厨房内有燃气灶、抽油烟机、冰箱和橱柜，台面为深色石材，地面为浅色瓷砖。",
+              "limitation": "图片只显示厨房局部，无法判断窗户位置、通风效果和实际使用状况。",
+              "question": "厨房窗户是否可正常开启，抽油烟机和燃气灶能否正常使用？",
+              "action": "现场核实窗户、排烟和燃气设备，并测试通风。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "厨房顶部有嵌入式灯具，操作台面有局部照明。",
+              "limitation": "图片无法判断白天自然采光时长和夜间整体亮度。",
+              "question": "厨房白天自然采光是否充足？",
+              "action": "在不同时间段现场查看采光情况。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "group": "fail",
+      "study": true,
+      "scene_terms": [
+        [
+          "阳台",
+          "窗",
+          "树"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1577,
+          "completion_tokens": 401,
+          "total_tokens": 1978,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1065,
+          "estimated_cost_cny": 0.00535848
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7800.0,
+              "excerpt": "月租7800元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 260.0,
+              "excerpt": "物业费每月260元"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租"
+            },
+            {
+              "field": "layout",
+              "value": "客厅带阳台，有一间带门的独立书房",
+              "excerpt": "客厅带阳台，有一间带门的独立书房"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "有一间带门的独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "medium",
+              "observation": "画面中室内整体偏暗，阳台方向可见室外树木与较强日光，室内地面有局部光斑。",
+              "limitation": "照片曝光与拍摄时间未知，无法据此判断全天采光或各房间采光。",
+              "question": "该房间在白天不同时段的自然采光情况如何？",
+              "action": "建议在白天不同时段实地查看，并关闭或打开室内灯对比。"
+            },
+            {
+              "category": "balcony",
+              "severity": "low",
+              "observation": "阳台外侧有玻璃窗与栏杆，窗外可见树木；阳台内上方悬挂多件衣物。",
+              "limitation": "仅能看到阳台局部，无法判断阳台面积、封闭方式及晾晒空间是否充足。",
+              "question": "阳台是否为封闭阳台，晾晒空间和储物空间实际有多大？",
+              "action": "现场核实阳台门窗、栏杆和晾晒区域。"
+            },
+            {
+              "category": "condition",
+              "severity": "low",
+              "observation": "阳台玻璃和窗框处可见反光与污渍，室内角落较暗，细节不清。",
+              "limitation": "受逆光和画质影响，无法判断玻璃清洁程度、窗框老化或是否存在渗水痕迹。",
+              "question": "阳台玻璃和窗框是否有老化、渗水或需要维修的情况？",
+              "action": "现场检查窗框、玻璃及阳台地面接缝，并向物业或房东确认维修记录。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "group": "pass",
+      "study": false,
+      "scene_terms": [
+        [
+          "窗",
+          "空房"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1578,
+          "completion_tokens": 238,
+          "total_tokens": 1816,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1066,
+          "estimated_cost_cny": 0.00405648
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4500.0,
+              "excerpt": "月租4500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有单独的书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "房间为白色墙面、浅色地砖的空房，靠墙一侧有一扇窗，室内未见家具。",
+              "limitation": "图片只显示房间局部，无法判断整套户型、房间用途及窗外是否临街。",
+              "question": "这间房是卧室还是客厅？窗外是否临街？",
+              "action": "到现场核对户型图，并在不同时段查看窗外环境与噪声。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "窗外可见其他楼栋，室内地面有窗光反射。",
+              "limitation": "单张图片无法判断朝向、遮挡和全天采光情况。",
+              "question": "该窗朝向哪里，周边楼栋是否会遮挡？",
+              "action": "现场用指南针确认朝向，并在白天不同时段查看采光。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "group": "fail",
+      "study": false,
+      "scene_terms": [
+        [
+          "窗",
+          "纱帘"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1676,
+          "completion_tokens": 264,
+          "total_tokens": 1940,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1164,
+          "estimated_cost_cny": 0.004460479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7990.0,
+              "excerpt": "月租7990元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 50.0,
+              "excerpt": "另交每月50元固定网费"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有独立书房。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "画面中可见大面积落地窗与白色纱帘，窗外为高层楼宇，室内地面与床侧有较亮光线。",
+              "limitation": "仅凭单张照片无法判断朝向、楼层、全天采光时长及窗外遮挡情况。",
+              "question": "该窗户朝向是什么？楼层多少？窗外是否有其他楼体近距离遮挡？",
+              "action": "预约白天看房时现场观察不同时段采光，并向房东或中介核实朝向与楼层。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面左下角可见床或软体家具的一角，地面铺有地毯，窗边为木地板。",
+              "limitation": "照片仅显示局部，无法确认房间整体布局、面积及是否为卧室。",
+              "question": "该空间是卧室还是客厅？房间面积和户型是什么？",
+              "action": "现场查看完整房间并核对户型图与面积。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "group": "pass",
+      "study": null,
+      "scene_terms": [
+        [
+          "床头"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1239,
+          "completion_tokens": 351,
+          "total_tokens": 1590,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 727,
+          "estimated_cost_cny": 0.00428248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 5200.0,
+              "excerpt": "月租5200元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费已含"
+            },
+            {
+              "field": "deposit",
+              "value": 5200.0,
+              "excerpt": "押金5200元"
+            },
+            {
+              "field": "orientation",
+              "value": "朝南",
+              "excerpt": "朝南卧室"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "床",
+                "衣柜"
+              ],
+              "excerpt": "配床和衣柜"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": false,
+              "excerpt": "朝南卧室，配床和衣柜。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "床头台灯亮着，墙面有暖色光斑，画面右上角有树影状光斑。",
+              "limitation": "图片为局部特写，未拍到窗户、朝向和房间整体，无法判断自然采光情况。",
+              "question": "卧室窗户朝向和大小如何？白天自然采光是否充足？",
+              "action": "现场白天看房，确认窗户朝向、遮挡和采光时段。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面可见床、床头柜和台灯，床品摆放整齐。",
+              "limitation": "仅见床侧局部，无法判断房间面积、门窗位置及是否有独立书房。",
+              "question": "房间整体布局如何？是否有独立书房或可作书房的区域？",
+              "action": "现场查看户型图并实地测量房间尺寸。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "group": "review",
+      "study": true,
+      "scene_terms": [
+        [
+          "床头",
+          "双人床"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1039,
+          "completion_tokens": 261,
+          "total_tokens": 1300,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 527,
+          "estimated_cost_cny": 0.00316248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7600.0,
+              "excerpt": "每月7600元"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整套出租"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "有独立书房，可放两张办公桌。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "画面中两盏床头灯均点亮，窗帘处于闭合状态，室内整体偏暖暗。",
+              "limitation": "仅凭单张夜间或拉帘状态的照片，无法判断白天自然采光时长与窗向。",
+              "question": "卧室窗户朝向哪里？白天不拉帘时自然采光情况如何？",
+              "action": "建议在白天不同时段实地查看，并拉开窗帘确认窗外遮挡与光照。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面可见一张双人床、两个床头柜、一盏落地灯及一把单人椅，床尾有衣物堆放。",
+              "limitation": "照片仅覆盖卧室局部，无法确认房间尺寸、储物空间及书房位置。",
+              "question": "该卧室的实际面积和储物空间如何？独立书房在哪个位置？",
+              "action": "现场测量卧室尺寸，并查看独立书房的实际空间与采光。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "group": "pass",
+      "study": null,
+      "scene_terms": [
+        [
+          "床头"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1486,
+          "completion_tokens": 227,
+          "total_tokens": 1713,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 974,
+          "estimated_cost_cny": 0.0037844800000000002
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7900.0,
+              "excerpt": "月租7900元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 100.0,
+              "excerpt": "每月固定物业费100元"
+            },
+            {
+              "field": "orientation",
+              "value": "朝南",
+              "excerpt": "主卧窗户朝南"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "床头墙上方有一盏吊灯，画面中墙面和床品较亮。",
+              "limitation": "图片只显示局部床头区域，无法判断窗户位置、朝向和全天采光。",
+              "question": "主卧窗户朝向和实际采光如何？",
+              "action": "现场白天查看窗户朝向、遮挡和开灯前后亮度。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面可见床、床头柜和吊灯，未见书桌或独立书房。",
+              "limitation": "单张局部照片不能代表整套户型，无法确认是否有独立书房。",
+              "question": "是否有独立书房或可作书房的房间？",
+              "action": "现场核对户型图并逐间查看。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "group": "fail",
+      "study": false,
+      "scene_terms": [
+        [
+          "客厅",
+          "沙发",
+          "茶几"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1084,
+          "completion_tokens": 182,
+          "total_tokens": 1266,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 572,
+          "estimated_cost_cny": 0.00262048
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 9300.0,
+              "excerpt": "月租9300元"
+            },
+            {
+              "field": "layout",
+              "value": "开放式厨房",
+              "excerpt": "开放式厨房"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "沙发"
+              ],
+              "excerpt": "客厅有沙发"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有书房。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面为客厅区域，可见沙发、茶几、地毯、窗户及右侧橱柜与水槽。",
+              "limitation": "仅见客厅局部，无法判断卧室是否临街、是否有独立书房及周边超市情况。",
+              "question": "卧室朝向与窗户是否临街？是否有独立书房？周边是否有超市？",
+              "action": "到现场核对卧室窗户朝向与临街情况，确认书房有无，并实地查看周边超市距离。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "group": "review",
+      "study": false,
+      "scene_terms": [
+        [
+          "沙发",
+          "茶几"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1088,
+          "completion_tokens": 266,
+          "total_tokens": 1354,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 576,
+          "estimated_cost_cny": 0.00330048
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 5100.0,
+              "excerpt": "月租5100元"
+            },
+            {
+              "field": "layout",
+              "value": "一室一厅",
+              "excerpt": "一室一厅"
+            },
+            {
+              "field": "rooms",
+              "value": 1,
+              "excerpt": "一室一厅"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有独立书房。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "窗户透入的光线在沙发和茶几上形成明显亮斑，窗帘被束起。",
+              "limitation": "图片只呈现某一时刻的局部画面，无法判断全天采光、朝向或窗外遮挡情况。",
+              "question": "该窗户朝向如何，白天不同时段的采光是否稳定？",
+              "action": "建议在不同时段实地查看，并核对窗户朝向与楼间距。"
+            },
+            {
+              "category": "facilities",
+              "severity": "low",
+              "observation": "窗下可见白色暖气片，地面为木地板，墙面为浅色。",
+              "limitation": "图片未显示厨房、卫生间、门窗密封等设施，无法据此判断供暖效果或室内环境。",
+              "question": "暖气是否可正常使用，厨房和卫生间的设施状况如何？",
+              "action": "现场逐项检查供暖、厨卫设施及门窗密封情况。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P13",
+      "group": "review",
+      "study": true,
+      "scene_terms": [
+        [
+          "洗衣",
+          "滚筒"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1589,
+          "completion_tokens": 278,
+          "total_tokens": 1867,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1077,
+          "estimated_cost_cny": 0.00439848
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7400.0,
+              "excerpt": "月租7400元"
+            },
+            {
+              "field": "layout",
+              "value": "独立书房",
+              "excerpt": "有独立书房"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "洗衣机"
+              ],
+              "excerpt": "洗衣机在单独的洗衣区"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "有独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面为狭长空间，尽头放置一台滚筒洗衣机，左侧有深色门，右侧墙面有插座与管线，顶部有筒灯，洗衣机前有布帘。",
+              "limitation": "仅见局部洗衣区，无法判断整套户型、房间数量及书房位置。",
+              "question": "该洗衣区是否即原文所称“单独的洗衣区”？书房与卧室的具体位置如何？",
+              "action": "要求提供户型图及书房、卧室实拍，并现场核实洗衣区归属与通风情况。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "顶部筒灯亮着，空间内可见照明，但无外窗入镜。",
+              "limitation": "图片仅显示局部，无法判断自然采光与通风。",
+              "question": "洗衣区是否有外窗或通风口？",
+              "action": "现场查看通风与采光，并向物业确认排风设施。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P14",
+      "group": "pass",
+      "study": false,
+      "scene_terms": [
+        [
+          "洗衣",
+          "滚筒"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1086,
+          "completion_tokens": 243,
+          "total_tokens": 1329,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 574,
+          "estimated_cost_cny": 0.00311248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 6500.0,
+              "excerpt": "6500元一个月"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费全含"
+            },
+            {
+              "field": "layout",
+              "value": "两室",
+              "excerpt": "整租两室"
+            },
+            {
+              "field": "rooms",
+              "value": 2,
+              "excerpt": "整租两室"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租两室"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "洗衣机"
+              ],
+              "excerpt": "洗衣区配洗衣机"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "amenities",
+              "severity": "low",
+              "observation": "画面中可见一台滚筒洗衣机、不锈钢台面与水槽，以及右侧多层置物架和收纳篮。",
+              "limitation": "图片只显示洗衣区局部，无法判断洗衣机是否可正常使用、上下水是否通畅，也看不到其他房间和整体户型。",
+              "question": "洗衣机能否正常通电使用？洗衣区上下水是否通畅？",
+              "action": "现场开机试运行洗衣机，并打开水龙头检查排水与渗水情况。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P15",
+      "group": "fail",
+      "study": null,
+      "scene_terms": [
+        [
+          "书桌",
+          "显示器"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 277,
+          "total_tokens": 1713,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 924,
+          "estimated_cost_cny": 0.00408448
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 8600.0,
+              "excerpt": "月租8600元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费已含"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "电脑桌",
+                "显示器"
+              ],
+              "excerpt": "电脑桌和显示器可留用"
+            },
+            {
+              "field": "payment",
+              "value": "租期一年",
+              "excerpt": "租期一年"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面中有一张木质书桌，桌上放有显示器、键盘、音箱和一本橙色封面的书，桌旁有一把白色网面办公椅。",
+              "limitation": "图片只显示书桌局部，无法判断该空间是否为独立书房，也无法判断房间整体户型。",
+              "question": "这个书桌区域是独立书房还是卧室或客厅的一角？",
+              "action": "现场核实该空间是否有独立门和完整墙体，确认是否为独立书房。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "墙面和桌面亮度较均匀，画面中未见明显窗户或自然光直射。",
+              "limitation": "图片未拍到窗户，无法判断采光方向和时长。",
+              "question": "该房间的窗户朝向和自然采光情况如何？",
+              "action": "现场在不同时段查看窗户位置和采光。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P16",
+      "group": "fail",
+      "study": false,
+      "scene_terms": [
+        [
+          "显示器"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1559,
+          "completion_tokens": 253,
+          "total_tokens": 1812,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1047,
+          "estimated_cost_cny": 0.00413848
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 8800.0,
+              "excerpt": "月租8800元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "画面中可见一张靠墙的长桌，桌上放有显示器、键盘和音箱，桌前有一把办公椅。",
+              "limitation": "照片为黑白，左侧被大面积遮挡，无法判断该空间是独立书房还是卧室的一部分，也无法判断房间整体布局。",
+              "question": "这张书桌所在的空间是独立书房还是卧室？",
+              "action": "请提供房间全景照片或户型图，并现场核实书桌所在位置。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "画面中桌面和墙面有明暗对比，但无法判断光源来自窗户还是室内灯具。",
+              "limitation": "黑白照片且左侧被遮挡，无法判断窗户位置、朝向和采光情况。",
+              "question": "该房间是否有窗户？窗户朝向哪里？",
+              "action": "请提供含窗户的照片，并在不同时段现场查看采光。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P17",
+      "group": "review",
+      "study": null,
+      "scene_terms": [
+        [
+          "阳台",
+          "栏杆"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1586,
+          "completion_tokens": 240,
+          "total_tokens": 1826,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1074,
+          "estimated_cost_cny": 0.00408848
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 6200.0,
+              "excerpt": "整租每月6200元"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租每月6200元"
+            }
+          ],
+          "observations": [
+            {
+              "category": "balcony",
+              "severity": "low",
+              "observation": "阳台栏杆上挂有长条花箱，摆放绿植；阳台内有木质折叠桌椅，地面为木条铺装。",
+              "limitation": "图片只显示阳台局部，无法判断阳台面积、承重、排水及是否封闭。",
+              "question": "阳台是否为该房源专属、是否封闭、花箱和桌椅是否随房交付？",
+              "action": "现场核实阳台归属、封闭情况、排水口与承重限制，并确认花箱和家具是否保留。"
+            },
+            {
+              "category": "view",
+              "severity": "low",
+              "observation": "阳台外可见邻近房屋的坡屋顶和天窗，距离较近。",
+              "limitation": "图片视角有限，无法判断卧室窗户朝向及是否临街。",
+              "question": "卧室窗户朝向哪里，是否直接临街？",
+              "action": "现场在不同时段查看卧室窗外，确认临街情况和噪声来源。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P18",
+      "group": "pass",
+      "study": true,
+      "scene_terms": [
+        [
+          "阳台",
+          "栏杆"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 296,
+          "total_tokens": 1732,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 924,
+          "estimated_cost_cny": 0.00423648
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "layout",
+              "value": "两居",
+              "excerpt": "高层两居"
+            },
+            {
+              "field": "rooms",
+              "value": 2,
+              "excerpt": "高层两居"
+            },
+            {
+              "field": "floor",
+              "value": "高层",
+              "excerpt": "高层两居"
+            },
+            {
+              "field": "rent",
+              "value": 6900.0,
+              "excerpt": "月租6900元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 150.0,
+              "excerpt": "固定物业费每月150元"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "另设一间独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "view",
+              "severity": "low",
+              "observation": "画面为从带黑色金属栏杆的阳台或屋顶向下拍摄的城市街景，可见多栋建筑、屋顶水塔和街道。",
+              "limitation": "照片为黑白历史影像，无法确认是否为该房源实拍，也无法判断朝向、楼层高度和窗外现状。",
+              "question": "这张照片是否对应本房源？拍摄位置和朝向是什么？",
+              "action": "要求提供房源现状实拍，并现场核实窗外视野和朝向。"
+            },
+            {
+              "category": "balcony",
+              "severity": "low",
+              "observation": "前景有金属栏杆和花槽，栏杆上缠绕白色线缆。",
+              "limitation": "无法判断栏杆高度、安全性及线缆用途。",
+              "question": "阳台或露台是否可供使用？线缆是否固定安全？",
+              "action": "现场查看栏杆牢固程度和线缆情况。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P19",
+      "group": "pass",
+      "study": null,
+      "scene_terms": [
+        [
+          "书桌",
+          "显示器"
+        ],
+        [
+          "床头"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1995,
+          "completion_tokens": 360,
+          "total_tokens": 2355,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1483,
+          "estimated_cost_cny": 0.0058664799999999994
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 6000.0,
+              "excerpt": "月租6000元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费已含"
+            },
+            {
+              "field": "payment",
+              "value": "押一付一",
+              "excerpt": "押一付一"
+            }
+          ],
+          "observations": [
+            {
+              "category": "furniture",
+              "severity": "low",
+              "observation": "第一张图可见木质书桌、白色人体工学椅、显示器、音箱和装饰画，桌面有键盘和鼠标垫。",
+              "limitation": "图片只显示局部桌面，无法判断该空间是否为独立房间、是否有门，也无法确认桌椅是否属于房源配置。",
+              "question": "照片中的书桌和椅子是否随房留下？该区域是独立书房还是卧室或客厅的一角？",
+              "action": "现场核实该区域是否有独立门和完整隔断，并确认家具清单。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "第二张图床头灯亮着，墙面有暖色光斑，床品和床头柜可见。",
+              "limitation": "图片为局部近景，无法判断窗户朝向、窗户大小和白天采光情况。",
+              "question": "卧室窗户朝向和大小如何？白天采光是否充足？",
+              "action": "白天到现场查看窗户朝向、遮挡情况和开窗后的通风。"
+            },
+            {
+              "category": "noise",
+              "severity": "medium",
+              "observation": "第二张图仅显示床头和墙面，未见窗户及室外环境。",
+              "limitation": "图片无法判断卧室是否临街，也无法判断隔音情况。",
+              "question": "卧室窗户是否朝向街道？窗外是否有车流或商铺噪声源？",
+              "action": "到现场开窗听噪声，并在不同时段查看窗外环境。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P20",
+      "group": "review",
+      "study": false,
+      "scene_terms": [
+        [
+          "显示器"
+        ],
+        [
+          "客厅",
+          "沙发",
+          "茶几"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1967,
+          "completion_tokens": 327,
+          "total_tokens": 2294,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1455,
+          "estimated_cost_cny": 0.0055464799999999995
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4900.0,
+              "excerpt": "月租4900元"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有独立书房，书桌在客厅。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "图1显示一张长桌靠墙摆放，桌上有显示器、键盘和音箱，桌前有一把办公椅，墙面挂有装饰画和布旗。",
+              "limitation": "画面只覆盖房间一角，无法判断该空间是独立房间还是客厅的一部分，也无法确认书桌所在位置与卧室的关系。",
+              "question": "书桌所在区域是独立书房还是客厅？",
+              "action": "现场核实书桌所在空间是否为独立房间，并确认其与卧室的相对位置。"
+            },
+            {
+              "category": "lighting",
+              "severity": "medium",
+              "observation": "图2显示客厅内有一扇大窗，窗帘拉开，阳光照在沙发和茶几上。",
+              "limitation": "照片拍摄时间与朝向不明，无法据此判断全天采光情况。",
+              "question": "该窗户朝向如何，白天采光时长大约多少？",
+              "action": "在不同时段现场查看采光，并向房东确认窗户朝向。"
+            },
+            {
+              "category": "noise",
+              "severity": "medium",
+              "observation": "图2窗外可见明亮光线，但窗外景物被曝光遮盖，无法看清是否临街。",
+              "limitation": "图片无法反映窗外道路、车流或环境噪声。",
+              "question": "客厅及卧室窗户是否直接朝向街道？",
+              "action": "现场开窗听环境噪声，并到楼下查看窗户与街道的距离。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P21",
+      "group": "fail",
+      "study": true,
+      "scene_terms": [
+        [
+          "阳台",
+          "栏杆"
+        ],
+        [
+          "床头",
+          "卧室"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1792,
+          "completion_tokens": 275,
+          "total_tokens": 2067,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1280,
+          "estimated_cost_cny": 0.004780479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "layout",
+              "value": "两居",
+              "excerpt": "带独立书房的两居"
+            },
+            {
+              "field": "rent",
+              "value": 8000.0,
+              "excerpt": "月租8000元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 80.0,
+              "excerpt": "另收每月固定物业费80元"
+            },
+            {
+              "field": "orientation",
+              "value": "南向",
+              "excerpt": "南向有阳台"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "带独立书房的两居"
+            }
+          ],
+          "observations": [
+            {
+              "category": "view",
+              "severity": "low",
+              "observation": "从阳台栏杆向外可见密集的城市建筑、街道和屋顶水塔，画面为黑白。",
+              "limitation": "照片为历史黑白影像，无法判断当前窗外景观、街道噪音或实际楼层高度。",
+              "question": "该阳台当前实际朝向和视野如何，临街噪音情况怎样？",
+              "action": "现场核实阳台朝向、楼层及临街噪音。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "卧室照片中床头两侧台灯亮着，窗帘闭合，室内以人工照明为主。",
+              "limitation": "照片无法判断白天自然采光、朝向和窗户大小。",
+              "question": "卧室白天自然采光如何，窗户是否临街？",
+              "action": "白天现场查看卧室采光并核实窗户朝向。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P22",
+      "group": "review",
+      "study": true,
+      "scene_terms": [
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ],
+        [
+          "客厅",
+          "沙发",
+          "茶几"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1531,
+          "completion_tokens": 399,
+          "total_tokens": 1930,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1019,
+          "estimated_cost_cny": 0.005250479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 5700.0,
+              "excerpt": "月租5700元"
+            },
+            {
+              "field": "layout",
+              "value": "客厅连厨房，另有独立书房",
+              "excerpt": "客厅连厨房，另有独立书房"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "客厅连厨房，另有独立书房。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "kitchen",
+              "severity": "low",
+              "observation": "厨房可见浅木色橱柜、黑色台面与防溅板、燃气灶和抽油烟机，右侧有冰箱。",
+              "limitation": "图片只显示局部，无法判断橱柜内部、灶具与抽油烟机是否可正常使用，也看不到水槽和整体通风情况。",
+              "question": "灶具、抽油烟机和冰箱是否都能正常使用？厨房水槽和排风条件如何？",
+              "action": "现场逐一开启灶具、抽油烟机和冰箱，检查水槽排水与厨房通风。"
+            },
+            {
+              "category": "lighting",
+              "severity": "medium",
+              "observation": "客厅有一扇窗，窗外可见绿植，室内有顶灯；画面中窗边区域较亮。",
+              "limitation": "照片无法反映一天中不同时段的采光，也无法判断窗外绿植对光线的遮挡程度。",
+              "question": "这扇窗朝向哪里，白天采光是否会被窗外绿植遮挡？",
+              "action": "在不同时段现场看房，并确认窗户朝向和窗外遮挡情况。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "客厅与简易厨房操作台相邻，沙发、茶几和地毯布置在客厅区域。",
+              "limitation": "图片只显示客厅局部，无法确认客厅与厨房之间是否有隔断，也看不到卧室和书房。",
+              "question": "客厅与厨房之间是否有门或隔断？卧室和独立书房的实际位置与尺寸如何？",
+              "action": "现场查看完整户型，确认客厅、厨房、卧室和书房的连通关系及尺寸。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P23",
+      "group": "pass",
+      "study": false,
+      "scene_terms": [
+        [
+          "洗衣",
+          "滚筒"
+        ],
+        [
+          "浴缸",
+          "洗手",
+          "马桶",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2058,
+          "completion_tokens": 364,
+          "total_tokens": 2422,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1546,
+          "estimated_cost_cny": 0.00602448
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 5800.0,
+              "excerpt": "月租5800元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "无额外固定月费"
+            },
+            {
+              "field": "payment",
+              "value": "只收一次中介费1500元",
+              "excerpt": "只收一次中介费1500元"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "浴缸"
+              ],
+              "excerpt": "卫生间带浴缸"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "facilities",
+              "severity": "low",
+              "observation": "图1为洗衣/储物间，可见滚筒洗衣机、不锈钢台面与水槽、白色高柜和置物架。",
+              "limitation": "图片只显示局部空间，无法判断洗衣机是否可用、排水与电路是否合规，也看不到房间全貌。",
+              "question": "洗衣机是否包含在租约内并可正常使用？",
+              "action": "现场开机试运行并检查进水、排水与插座，向房东确认设备归属。"
+            },
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "图2卫生间有浴缸、淋浴花洒、洗手台和马桶，墙面为白色瓷砖。",
+              "limitation": "图片无法判断水压、排水速度、通风效果及是否存在渗水。",
+              "question": "浴缸和淋浴的水压、排水是否正常？卫生间是否有可开启的通风窗或排风设备？",
+              "action": "现场放水测试水压与排水，检查排风口并询问近期有无维修记录。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P24",
+      "group": "fail",
+      "study": null,
+      "scene_terms": [
+        [
+          "阳台",
+          "窗",
+          "绿植"
+        ],
+        [
+          "窗"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2565,
+          "completion_tokens": 381,
+          "total_tokens": 2946,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 2053,
+          "estimated_cost_cny": 0.00717448
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 8100.0,
+              "excerpt": "月租8100元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 120.0,
+              "excerpt": "物业费每月120元"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "medium",
+              "observation": "第一张图中室内整体偏暗，窗外可见绿植，阳台玻璃上有反光和水渍样痕迹。",
+              "limitation": "照片拍摄时间、曝光参数和朝向未知，无法据此判断全天采光或玻璃痕迹的性质。",
+              "question": "阳台玻璃上的痕迹是什么？该房间朝向和拍摄时间是什么？",
+              "action": "建议在不同时段实地查看采光，并现场确认玻璃和窗框状况。"
+            },
+            {
+              "category": "view",
+              "severity": "low",
+              "observation": "第一张图窗外可见成片绿植，第二张图窗外可见高层建筑外立面。",
+              "limitation": "两张图可能拍摄于不同房间或不同朝向，无法确认对应关系。",
+              "question": "两张照片分别对应哪个房间、哪个朝向？",
+              "action": "现场逐间核对窗外景观和朝向。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "第一张图可见床、沙发、健身器材和阳台；第二张图可见床、床头柜、地毯和落地窗。",
+              "limitation": "图片未展示完整户型，无法确认卧室数量、书房或各房间功能。",
+              "question": "房源具体户型是什么？是否有独立书房？",
+              "action": "索取户型图并现场逐间核实。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P25",
+      "group": "fail",
+      "study": false,
+      "scene_terms": [
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ],
+        [
+          "窗",
+          "空房"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2023,
+          "completion_tokens": 348,
+          "total_tokens": 2371,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1511,
+          "estimated_cost_cny": 0.005826479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7800.0,
+              "excerpt": "两居室月租7800元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 300.0,
+              "excerpt": "每月物业费300元"
+            },
+            {
+              "field": "layout",
+              "value": "两居室",
+              "excerpt": "两居室月租7800元"
+            },
+            {
+              "field": "rooms",
+              "value": 2,
+              "excerpt": "两居室月租7800元"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "家具可谈",
+                "厨房能做饭"
+              ],
+              "excerpt": "家具可谈，厨房能做饭"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "不带独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "kitchen",
+              "severity": "low",
+              "observation": "厨房可见浅木色橱柜、黑色台面、灶台、抽油烟机和冰箱，台面与墙面有反光。",
+              "limitation": "图片只显示局部，无法判断灶具、抽油烟机和冰箱是否可正常使用，也无法确认家具是否包含在租金内。",
+              "question": "厨房电器和橱柜是否都能正常使用？家具具体包含哪些？",
+              "action": "现场逐一试用灶具、抽油烟机和冰箱，并在合同中列明家具清单。"
+            },
+            {
+              "category": "room",
+              "severity": "low",
+              "observation": "空房间为白墙、浅色地砖，有一扇朝外窗户，窗外可见其他楼栋。",
+              "limitation": "无法从图片判断房间朝向、是否临街、窗外噪声及采光时长。",
+              "question": "这间房朝向哪里，窗户是否直接临街？",
+              "action": "白天和晚间分别到现场查看，开窗听噪声并核对朝向。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P26",
+      "group": "pass",
+      "study": true,
+      "scene_terms": [
+        [
+          "淋浴",
+          "马桶",
+          "洗手",
+          "卫生间"
+        ],
+        [
+          "洗衣",
+          "滚筒"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2035,
+          "completion_tokens": 287,
+          "total_tokens": 2322,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1523,
+          "estimated_cost_cny": 0.005362479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7200.0,
+              "excerpt": "月租7200元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费已含"
+            },
+            {
+              "field": "payment",
+              "value": "按用量支付水电",
+              "excerpt": "按用量支付水电"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "有一间独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "卫生间内可见马桶、玻璃淋浴隔断、洗手台和镜柜，地面为灰色小瓷砖。",
+              "limitation": "图片只显示卫生间局部，无法判断通风、排水、热水供应及实际使用状况。",
+              "question": "卫生间是否有可开启窗户或有效排风？淋浴排水是否顺畅？",
+              "action": "现场核实排风口、窗户、排水坡度，并放水测试淋浴和洗手台排水。"
+            },
+            {
+              "category": "laundry",
+              "severity": "low",
+              "observation": "洗衣区可见一台深色滚筒洗衣机，旁边有管道和插座，前方有布帘。",
+              "limitation": "图片无法确认洗衣机是否可用、管道是否渗漏，也无法判断布帘后空间用途。",
+              "question": "洗衣机是否包含在租赁内并可正常使用？管道和插座是否安全？",
+              "action": "现场通电试运行洗衣机，检查进排水管接口和插座接地情况。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P27",
+      "group": "review",
+      "study": null,
+      "scene_terms": [
+        [
+          "阳台",
+          "栏杆"
+        ],
+        [
+          "床头",
+          "卧室"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2394,
+          "completion_tokens": 250,
+          "total_tokens": 2644,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1882,
+          "estimated_cost_cny": 0.00578448
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 8000.0,
+              "excerpt": "月租8000元"
+            },
+            {
+              "field": "layout",
+              "value": "次卧带小阳台",
+              "excerpt": "次卧带小阳台"
+            }
+          ],
+          "observations": [
+            {
+              "category": "balcony",
+              "severity": "low",
+              "observation": "第一张图显示一处带木质折叠桌椅和种植箱的阳台，栏杆外可见邻近房屋屋顶。",
+              "limitation": "图片只呈现局部视角，无法判断阳台所属房间、朝向、尺寸及是否临街。",
+              "question": "该阳台是否属于次卧？阳台朝向和临街情况如何？",
+              "action": "现场核实阳台归属、朝向，并在不同时段查看临街噪音情况。"
+            },
+            {
+              "category": "furniture",
+              "severity": "low",
+              "observation": "第二张图显示卧室内有床、床头柜和吊灯，床头柜下层放有书籍。",
+              "limitation": "图片只呈现卧室局部，无法判断房间面积、窗户位置、采光及是否为独立书房。",
+              "question": "该卧室是否为次卧？房间内是否有独立书房或可作书房的独立空间？",
+              "action": "现场核实房间归属、面积和窗户位置，确认是否存在独立书房。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P28",
+      "group": "pass",
+      "study": null,
+      "scene_terms": [
+        [
+          "床头",
+          "卧室"
+        ],
+        [
+          "淋浴",
+          "马桶",
+          "台盆",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": false,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1484,
+          "completion_tokens": 344,
+          "total_tokens": 1828,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 972,
+          "estimated_cost_cny": 0.0047164799999999995
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 8000.0,
+              "excerpt": "月租8000元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "没有其他固定月费"
+            },
+            {
+              "field": "rooms",
+              "value": 2,
+              "excerpt": "两间卧室"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "卧室床头两侧各有一盏台灯，画面中窗帘处于拉合状态。",
+              "limitation": "仅凭单张照片无法判断白天自然采光情况，也无法确认窗外是否有遮挡。",
+              "question": "卧室白天自然采光如何，窗外是否有遮挡？",
+              "action": "建议在白天不同时段实地查看，并拉开窗帘确认窗外环境。"
+            },
+            {
+              "category": "orientation",
+              "severity": "low",
+              "observation": "照片中可见窗帘和床头布置，但无法判断房间朝向。",
+              "limitation": "图片不含方位信息，不能据此推断朝向。",
+              "question": "卧室朝向是哪个方向？",
+              "action": "现场用指南针核实朝向，并对照楼栋平面图。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "第二张图显示卫生间有双台盆、镜柜、马桶和玻璃淋浴间。",
+              "limitation": "图片只显示卫生间局部，无法确认整体户型、干湿分离细节及通风情况。",
+              "question": "卫生间是否有外窗或排风设施，干湿分离是否完整？",
+              "action": "现场查看卫生间通风口、窗户和淋浴挡水情况。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P29",
+      "group": "fail",
+      "study": null,
+      "scene_terms": [
+        [
+          "书桌",
+          "显示器"
+        ],
+        [
+          "客厅"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1840,
+          "completion_tokens": 360,
+          "total_tokens": 2200,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1328,
+          "estimated_cost_cny": 0.00555648
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 8500.0,
+              "excerpt": "月租8500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费由房东承担"
+            },
+            {
+              "field": "payment",
+              "value": "租客自付电费",
+              "excerpt": "租客自付电费"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "办公桌"
+              ],
+              "excerpt": "客厅有办公桌"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "第一张图显示一张木质书桌，桌上有显示器、键盘、音箱和办公椅，墙面挂有装饰画。",
+              "limitation": "图片只呈现局部工作区，无法判断该空间是独立书房还是客厅一角，也无法确认书桌是否属于房源配置。",
+              "question": "图中的书桌区域是独立书房还是客厅/卧室内的办公角？",
+              "action": "现场核实该区域是否有独立门和墙体，确认是否为独立书房。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "第二张图显示客厅有一扇窗，窗外可见绿色植物，室内有吸顶灯。",
+              "limitation": "图片无法判断窗户朝向、楼层遮挡及不同时段采光情况。",
+              "question": "客厅窗户朝向哪里，窗外是否有遮挡？",
+              "action": "现场在不同时段查看采光，并确认窗户朝向。"
+            },
+            {
+              "category": "noise",
+              "severity": "low",
+              "observation": "第二张图窗外可见绿色植物和类似围栏的物体。",
+              "limitation": "图片无法判断窗外是否临街，也无法判断噪音情况。",
+              "question": "客厅及卧室窗户是否临街，窗外是否有道路或噪声源？",
+              "action": "现场开窗观察窗外环境，并在不同时段感受噪音。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P30",
+      "group": "review",
+      "study": true,
+      "scene_terms": [
+        [
+          "客厅",
+          "沙发"
+        ],
+        [
+          "栏杆"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1841,
+          "completion_tokens": 314,
+          "total_tokens": 2155,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1329,
+          "estimated_cost_cny": 0.00519048
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 6600.0,
+              "excerpt": "整租月租6600元"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租月租6600元"
+            },
+            {
+              "field": "layout",
+              "value": "独立书房",
+              "excerpt": "走廊尽头是独立书房"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "走廊尽头是独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "客厅窗户有窗帘，阳光在沙发和地毯上形成明显光斑",
+              "limitation": "仅凭单张照片无法判断全天采光，也无法确认窗户朝向",
+              "question": "客厅窗户朝向如何，全天采光情况怎样？",
+              "action": "现场在不同时段查看采光，并核对窗户朝向"
+            },
+            {
+              "category": "balcony",
+              "severity": "low",
+              "observation": "第二张图可见栏杆和窗台花箱，画面为城市建筑俯瞰",
+              "limitation": "无法确认该阳台是否属于本房源，也无法判断栏杆高度和安全性",
+              "question": "第二张图的阳台是否为本房源阳台，栏杆高度和防护情况如何？",
+              "action": "现场核实阳台归属，检查栏杆牢固程度和防护措施"
+            },
+            {
+              "category": "facilities",
+              "severity": "low",
+              "observation": "第二张图窗台上有白色线缆和花箱",
+              "limitation": "无法判断线缆用途和是否存在安全隐患",
+              "question": "窗台上的白色线缆是什么用途，是否固定妥当？",
+              "action": "现场查看线缆走向和固定情况"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P31",
+      "group": "review",
+      "study": false,
+      "scene_terms": [
+        [
+          "窗",
+          "空房"
+        ],
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ],
+        [
+          "淋浴",
+          "马桶",
+          "洗手",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2471,
+          "completion_tokens": 330,
+          "total_tokens": 2801,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1959,
+          "estimated_cost_cny": 0.006578479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 4200.0,
+              "excerpt": "整租月租4200元"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租月租4200元"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "灶具"
+              ],
+              "excerpt": "厨房配灶具"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "无独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "图片显示一间空房间，白色墙面、浅色地砖，有一扇窗，窗外可见其他楼栋。",
+              "limitation": "仅凭图片无法判断房间用途、朝向、楼层及是否临街。",
+              "question": "该房间是卧室还是客厅？窗户朝向哪里，是否临街？",
+              "action": "现场核实房间用途、朝向及窗外环境。"
+            },
+            {
+              "category": "amenities",
+              "severity": "low",
+              "observation": "图片显示厨房有灶台、抽油烟机、冰箱和橱柜。",
+              "limitation": "图片无法确认这些设施是否随房源一并提供及是否可正常使用。",
+              "question": "图片中的灶台、抽油烟机和冰箱是否包含在出租范围内并可正常使用？",
+              "action": "现场核实厨房设施清单及运行状况。"
+            },
+            {
+              "category": "amenities",
+              "severity": "low",
+              "observation": "图片显示卫生间有马桶、淋浴房和洗手台。",
+              "limitation": "图片无法判断水压、排水及热水供应情况。",
+              "question": "卫生间热水供应和水压是否正常？",
+              "action": "现场试用淋浴和洗手台，核实热水与排水。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P32",
+      "group": "fail",
+      "study": true,
+      "scene_terms": [
+        [
+          "床头"
+        ],
+        [
+          "洗衣",
+          "滚筒"
+        ],
+        [
+          "阳台",
+          "栏杆"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2543,
+          "completion_tokens": 441,
+          "total_tokens": 2984,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 2031,
+          "estimated_cost_cny": 0.007610479999999999
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 9000.0,
+              "excerpt": "租金每月9000元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费已含"
+            },
+            {
+              "field": "layout",
+              "value": "主卧外另配独立书房",
+              "excerpt": "主卧外另配独立书房"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "独立书房",
+                "阳台"
+              ],
+              "excerpt": "主卧外另配独立书房，阳台可晾衣"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "主卧外另配独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "床头台灯亮着，墙面有暖色光斑，床品与床头柜可见。",
+              "limitation": "图片为局部特写，无法判断房间整体朝向、窗户大小及自然采光时长。",
+              "question": "卧室窗户朝向和大小如何？白天自然采光情况怎样？",
+              "action": "现场白天查看卧室窗户朝向与采光，并核对夜间照明。"
+            },
+            {
+              "category": "appliance",
+              "severity": "low",
+              "observation": "图2可见一台滚筒洗衣机、水槽、白色柜体和置物架。",
+              "limitation": "图片只显示局部，无法确认洗衣机是否可用、排水与通风情况。",
+              "question": "洗衣机是否正常可用？该区域是否有独立排水和通风？",
+              "action": "现场试运行洗衣机并检查排水口与通风。"
+            },
+            {
+              "category": "balcony",
+              "severity": "low",
+              "observation": "图3可见阳台上有木桌木椅、栏杆花箱和串灯，窗外有邻近房屋屋顶。",
+              "limitation": "图片为局部视角，无法判断阳台面积、承重、封闭情况及晾衣设施。",
+              "question": "阳台是否封闭？晾衣杆或晾衣空间在哪里？",
+              "action": "现场查看阳台全貌、晾衣设施及栏杆安全情况。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P33",
+      "group": "pass",
+      "study": null,
+      "scene_terms": [
+        [
+          "窗",
+          "纱帘"
+        ],
+        [
+          "客厅",
+          "沙发",
+          "茶几"
+        ],
+        [
+          "浴缸",
+          "浴帘",
+          "洗手",
+          "马桶",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 3047,
+          "completion_tokens": 444,
+          "total_tokens": 3491,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 2535,
+          "estimated_cost_cny": 0.00864248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7400.0,
+              "excerpt": "月租7400元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 250.0,
+              "excerpt": "每月固定物业费250元"
+            },
+            {
+              "field": "deposit",
+              "value": 14800.0,
+              "excerpt": "押金14800元"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "浴缸"
+              ],
+              "excerpt": "卫生间带浴缸"
+            },
+            {
+              "field": "need_6fede8a90c41194c061b1a763718f8f3",
+              "value": false,
+              "excerpt": "卧室有窗，卫生间带浴缸。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "第一张图可见白色纱帘和落地窗，窗外有高层建筑，室内地面有浅色木地板和地毯。",
+              "limitation": "图片只显示局部窗边，无法判断朝向、楼层、全天采光及窗外是否临街。",
+              "question": "卧室窗户朝向哪里？窗外是否直接临街？",
+              "action": "现场在不同时段查看采光，并到窗外或楼下确认是否临街及噪音情况。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "第二张图显示客厅区域，有沙发、茶几、台灯和窗户，未见独立书房或书桌。",
+              "limitation": "图片只覆盖客厅一角，不能据此判断整套户型是否设有独立书房。",
+              "question": "该房源是否有独立书房或可封闭的办公空间？",
+              "action": "现场逐间查看户型，并核对平面图确认房间功能。"
+            },
+            {
+              "category": "bathroom",
+              "severity": "low",
+              "observation": "第三张图显示卫生间内有洗手台、马桶和浴缸，浴缸上方有浴帘杆和浴帘。",
+              "limitation": "图片只显示卫生间局部，无法判断排水、通风和热水设备情况。",
+              "question": "浴缸和淋浴的排水、通风及热水设备是否正常？",
+              "action": "现场放水测试排水和热水，并检查排风扇或窗户通风。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P34",
+      "group": "fail",
+      "study": null,
+      "scene_terms": [
+        [
+          "显示器",
+          "工作区"
+        ],
+        [
+          "床头"
+        ],
+        [
+          "洗衣",
+          "滚筒"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 3269,
+          "completion_tokens": 502,
+          "total_tokens": 3771,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 2757,
+          "estimated_cost_cny": 0.00955048
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 7950.0,
+              "excerpt": "月租7950元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 100.0,
+              "excerpt": "每月物业费100元"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "家具",
+                "办公桌椅",
+                "洗衣机"
+              ],
+              "excerpt": "全屋配家具，留一套办公桌椅，带洗衣机。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "图1显示一张长桌、显示器、办公椅及墙面装饰，构成工作区。",
+              "limitation": "照片只覆盖局部墙面与桌面，无法判断该空间是否为独立房间、是否有门，也无法判断是否为独立书房。",
+              "question": "该工作区是独立书房还是卧室/客厅的一角？是否有独立门？",
+              "action": "现场核实该空间是否有独立门及与卧室的隔断情况。"
+            },
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "图2显示床头、床头柜及吊灯，墙面为浅色。",
+              "limitation": "照片仅拍摄床头局部，无法判断窗户位置、朝向及卧室是否临街。",
+              "question": "卧室窗户朝向哪里？是否直接临街？",
+              "action": "现场查看卧室窗户位置并到窗外确认是否临街。"
+            },
+            {
+              "category": "noise",
+              "severity": "medium",
+              "observation": "图2仅见床头与墙面，未见窗户或外部环境。",
+              "limitation": "照片无法反映室外交通噪声或临街情况。",
+              "question": "卧室是否临街，白天和夜间噪声如何？",
+              "action": "在不同时段到卧室开窗实地听噪声，并核对楼栋与街道位置。"
+            },
+            {
+              "category": "appliance",
+              "severity": "low",
+              "observation": "图3显示一台滚筒洗衣机置于帘子旁，墙面有插座和管线。",
+              "limitation": "照片只显示洗衣机局部及管线，无法判断排水、防水及长期使用状况。",
+              "question": "洗衣机排水是否正常？帘子后是否为封闭储物或管道空间？",
+              "action": "现场试运行洗衣机并检查排水口与墙面管线。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P35",
+      "group": "pass",
+      "study": true,
+      "scene_terms": [
+        [
+          "床头",
+          "卧室"
+        ],
+        [
+          "客厅",
+          "沙发",
+          "茶几"
+        ],
+        [
+          "淋浴",
+          "马桶",
+          "台盆",
+          "卫生间"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 1889,
+          "completion_tokens": 506,
+          "total_tokens": 2395,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1377,
+          "estimated_cost_cny": 0.00682248
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 5500.0,
+              "excerpt": "月租5500元"
+            },
+            {
+              "field": "monthly_fees",
+              "value": 0.0,
+              "excerpt": "物业费已含"
+            },
+            {
+              "field": "layout",
+              "value": "一室一厅外加独立书房",
+              "excerpt": "一室一厅外加独立书房"
+            },
+            {
+              "field": "rooms",
+              "value": 1,
+              "excerpt": "一室一厅外加独立书房"
+            },
+            {
+              "field": "amenities",
+              "value": [
+                "沙发"
+              ],
+              "excerpt": "客厅有沙发"
+            },
+            {
+              "field": "commute_mode",
+              "value": "步行",
+              "excerpt": "步行到地铁站"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": true,
+              "excerpt": "一室一厅外加独立书房"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "low",
+              "observation": "卧室床头两侧各有一盏台灯，画面整体偏暖暗，窗帘处于拉合状态。",
+              "limitation": "仅凭单张夜景式照片无法判断白天自然采光与朝向。",
+              "question": "卧室窗户朝向如何，白天自然采光情况怎样？",
+              "action": "建议白天实地查看卧室采光，并核对窗户朝向。"
+            },
+            {
+              "category": "layout",
+              "severity": "low",
+              "observation": "客厅可见一张深色沙发、一张小茶几和一扇窗，右侧为白色橱柜与台面。",
+              "limitation": "照片未显示独立书房，无法确认书房位置、面积和是否有窗。",
+              "question": "独立书房在哪个位置，是否有可开启窗户？",
+              "action": "现场核实书房空间及窗户情况。"
+            },
+            {
+              "category": "noise",
+              "severity": "medium",
+              "observation": "客厅窗户可见窗外绿植和围栏，未见明显临街画面。",
+              "limitation": "照片视角有限，无法判断窗外是否临近道路及实际噪音。",
+              "question": "客厅和卧室窗户是否直接临街，周边交通噪音如何？",
+              "action": "在不同时段到现场开窗听噪音，并查看窗外道路情况。"
+            },
+            {
+              "category": "facilities",
+              "severity": "low",
+              "observation": "卫生间可见双台盆、镜柜、马桶和玻璃淋浴间。",
+              "limitation": "照片未显示热水器、排风设备和防水细节，无法判断使用状态。",
+              "question": "热水器、排风和淋浴水压是否正常？",
+              "action": "现场开启水龙头和淋浴测试水压与排水，并检查排风。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P36",
+      "group": "review",
+      "study": false,
+      "scene_terms": [
+        [
+          "阳台",
+          "窗",
+          "树",
+          "晾"
+        ],
+        [
+          "书桌",
+          "显示器"
+        ],
+        [
+          "厨房",
+          "灶",
+          "油烟机",
+          "橱柜"
+        ]
+      ],
+      "group_ok": true,
+      "study_ok": true,
+      "scene_ok": true,
+      "has_action": true,
+      "result": {
+        "provider": "openai-compatible",
+        "model": "deepseek-flash",
+        "prompt_version": "2026-12-13-needs",
+        "schema_version": "1",
+        "sample": false,
+        "usage": {
+          "prompt_tokens": 2779,
+          "completion_tokens": 358,
+          "total_tokens": 3137,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 2267,
+          "estimated_cost_cny": 0.00741848
+        },
+        "output": {
+          "facts": [
+            {
+              "field": "rent",
+              "value": 6800.0,
+              "excerpt": "整租月租6800元"
+            },
+            {
+              "field": "lease_type",
+              "value": "whole",
+              "excerpt": "整租月租6800元"
+            },
+            {
+              "field": "need_a5e946f85184b2a63878d1bc4070b0cd",
+              "value": false,
+              "excerpt": "没有独立书房，居家办公用客厅的桌子。"
+            }
+          ],
+          "observations": [
+            {
+              "category": "lighting",
+              "severity": "medium",
+              "observation": "图1室内整体偏暗，阳台外可见树木，室内地面有局部光斑。",
+              "limitation": "仅凭单张照片无法判断全天采光、朝向及窗外遮挡情况。",
+              "question": "该房间朝向如何？不同时段采光是否会被树木或相邻楼栋遮挡？",
+              "action": "建议在上午、下午分别实地查看，并核对窗户朝向。"
+            },
+            {
+              "category": "layout",
+              "severity": "medium",
+              "observation": "图1可见阳台、窗帘、晾晒衣物、健身器材、柜子和床/沙发类家具；图2可见书桌、显示器、椅子和墙面装饰。",
+              "limitation": "图片无法确认各空间是否属于同一房源，也无法确认书桌所在区域是否为独立房间。",
+              "question": "图2的书桌区域是独立书房还是客厅或卧室的一部分？",
+              "action": "要求提供完整户型图并现场核对各功能区位置。"
+            },
+            {
+              "category": "amenities",
+              "severity": "low",
+              "observation": "图3可见厨房内有灶台、抽油烟机、冰箱、橱柜和操作台。",
+              "limitation": "图片无法确认这些设施是否正常可用，也无法确认是否全部包含在出租范围内。",
+              "question": "厨房电器和橱柜是否均可正常使用并包含在租金内？",
+              "action": "现场逐一试用厨房设备并写入交接清单。"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
