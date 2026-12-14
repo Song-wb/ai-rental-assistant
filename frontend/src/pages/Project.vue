@@ -1,24 +1,24 @@
 <template>
   <p v-if="error && !panel" role="alert" class="alert error">{{ error }}</p>
-  <template v-if="board">
+  <p v-if="!board && !error" role="status" class="muted">正在加载房源…</p>
+  <section v-if="board" class="board">
     <header class="page-head">
-      <h1>{{ board.project.name }}</h1>
-      <div class="actions">
-        <button v-if="board.preference && totalListings" class="btn" :disabled="busy" @click="openPanel('report')">生成报告</button>
-        <button type="button" class="btn btn-primary" :disabled="busy" @click="openPanel('add')">＋ 添加房源</button>
+      <h1 :title="board.project.name">{{ projectTitle(board.project.name) }}</h1>
+      <div v-if="totalListings || !board.preference" class="actions project-actions">
+        <button v-if="totalListings" type="button" class="btn" :disabled="busy" @click="openPanel('visit')">看房后补录</button>
+        <button v-if="board.preference && totalListings" class="btn" :disabled="busy" @click="openPanel('report')"><Icon name="report" :size="18" />生成报告</button>
+        <button type="button" class="btn btn-primary" :disabled="busy" @click="openPanel('add')"><Icon name="plus" />添加房源</button>
       </div>
     </header>
 
-    <div class="board-tools">
-      <template v-if="board.preference">
-        <div class="seg" role="group" aria-label="排序偏好">
-          <button type="button" :disabled="busy" :class="{ on: activePreset === 'default' }" :aria-pressed="activePreset === 'default'" @click="applyPreset(defaultWeights)">均衡</button>
-          <button type="button" :disabled="busy" :class="{ on: activePreset === 'commute' }" :aria-pressed="activePreset === 'commute'" @click="applyPreset(commuteWeights)">通勤优先</button>
-          <button type="button" :disabled="busy" :class="{ on: activePreset === 'budget' }" :aria-pressed="activePreset === 'budget'" @click="applyPreset(budgetWeights)">省钱优先</button>
-        </div>
-      </template>
+    <div class="board-tools" v-if="board.preference || totalListings">
+      <div v-if="board.preference" class="seg" role="group" aria-label="排序偏好">
+        <button v-for="option in presets" :key="option.id" type="button"
+          :disabled="busy" :aria-pressed="activePreset === option.id"
+          @click="applyPreset(option.weights)">{{ option.title }}</button>
+      </div>
       <button class="filter-trigger" :disabled="busy" @click="openPanel('filters')" aria-label="调整选房条件">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+        <Icon name="adjust" :size="19" />
         <template v-if="board.preference">
           <span class="limits">预算 {{ money(board.preference.budget) }} · 通勤 {{ board.preference.commute_limit_minutes }} 分钟{{ board.preference.commute_hard ? "以内" : "" }}</span>
           <span class="short">条件</span>
@@ -28,26 +28,50 @@
     </div>
 
     <p class="sr-only" role="status">{{ shift }}</p>
-    <div v-if="!totalListings" class="empty">添加第一套房源，开始比较。</div>
-    <table v-else class="board-table" aria-label="房源对比">
-      <thead><tr><th>房源</th><th>每月固定支出</th><th>单程通勤</th><th>排序分</th><th>状态</th></tr></thead>
-      <tbody v-for="key in visibleGroups" :key="key" :class="['group-block', key]">
-        <tr v-for="card in board.groups[key]" :key="card.id" class="row-item">
-          <th scope="row">
-            <router-link class="row-main" :title="[card.location, issueNote(card)].filter(Boolean).join(' · ') || card.title" :to="'/l/' + card.id">
-              <strong>{{ card.title }}</strong>
-              <span v-if="card.risks?.length" class="risk-line">需核实{{ card.risks.map((r:any) => r.label).join("、") }}</span>
-            </router-link>
-          </th>
-          <td class="cost-col">{{ card.score?.monthly_cost != null ? money(card.score.monthly_cost) : card.rent != null ? "月租 " + money(card.rent) : "待定" }}</td>
-          <td class="commute-col"><span class="short">通勤 </span>{{ card.commute_minutes == null ? "待确认" : card.commute_minutes + " 分钟" }}</td>
-          <td class="score-col" :class="{ unranked: key !== 'pass' || card.score.insufficient }">{{ key === 'pass' && !card.score.insufficient ? scoreText(card.score.rank_score) : "—" }}<span v-if="key === 'pass' && !card.score.insufficient" class="short"> 分</span></td>
-          <td class="state-col"><span class="state" :class="key" :title="issueNote(card)">{{ statusText(card, key) }}</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p v-if="board.comparison" class="comparison">{{ board.comparison }}</p>
+    <div v-if="!totalListings" class="start-project">
+      <div>
+        <h2>{{ board.preference ? "添加第一套房源" : "先定下选房条件" }}</h2>
+        <p>{{ board.preference ? "粘贴房源描述或上传照片，开始比较。" : "设置月预算和通勤时间，筛选合适的房源。" }}</p>
+        <button class="btn" :class="{ 'btn-primary': board.preference }" :disabled="busy" @click="openPanel(board.preference ? 'add' : 'filters')">
+          <Icon :name="board.preference ? 'plus' : 'adjust'" />{{ board.preference ? "添加房源" : "设置选房条件" }}
+        </button>
+      </div>
+    </div>
+    <div v-else class="table-surface">
+      <table class="board-table" aria-label="房源对比">
+        <thead><tr><th>房源</th><th>每月固定支出</th><th>单程通勤</th><th>排序分</th><th>状态</th></tr></thead>
+        <tbody v-for="key in visibleGroups" :key="key" :class="['group-block', key]">
+          <tr v-for="card in board.groups[key]" :key="card.id" class="row-item">
+            <th scope="row">
+              <router-link class="row-main" :title="[card.location, issueNote(card)].filter(Boolean).join(' · ') || card.title" :to="'/l/' + card.id">
+                <strong>{{ card.title }}</strong>
+                <span v-if="card.area" class="row-area">{{ card.area }} ㎡</span>
+                <span v-if="card.risks?.length" class="risk-line">需核实{{ card.risks.map((r:any) => r.label).join("、") }}</span>
+              </router-link>
+            </th>
+            <td class="cost-col">{{ card.score?.monthly_cost != null ? money(card.score.monthly_cost) : card.rent != null ? "月租 " + money(card.rent) : "待定" }}</td>
+            <td class="commute-col"><span class="short">通勤 </span>{{ card.commute_minutes == null ? "待确认" : card.commute_minutes + " 分钟" }}</td>
+            <td class="score-col" :class="{ unranked: key !== 'pass' || card.score?.insufficient }">
+              <span v-if="key === 'pass' && !card.score?.insufficient" class="rank">
+                <span class="rank-track" aria-hidden="true"><span :style="{ width: card.score.rank_score + '%' }"></span></span>
+                <b>{{ scoreText(card.score.rank_score) }}<span class="short"> 分</span></b>
+              </span>
+              <span v-else>—</span>
+            </td>
+            <td class="state-col">
+              <span class="state" :class="key" :title="issueNote(card)">
+                <Icon :name="key === 'pass' ? 'check' : key === 'fail' ? 'minus' : 'clock'" :size="17" />
+                {{ statusText(card, key) }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p v-if="visitResult || board.comparison" class="comparison-note" role="status">
+        <Icon name="compare" />{{ visitResult || board.comparison }}
+        <button v-if="visitResult && board.comparison" type="button" class="link-btn after-visit" @click="visitResult = ''">查看对比</button>
+      </p>
+    </div>
     <div class="extras">
       <details v-if="board.reports.length" class="reports-section fold">
         <summary>历史报告（{{ board.reports.length }}）</summary>
@@ -73,6 +97,9 @@
       </details>
     </div>
 
+    <VisitPanel v-if="panel === 'visit'" :cards="visibleGroups.flatMap(key => board.groups[key])"
+      @close="closePanel" @saved="refreshAfterVisit" />
+
     <Panel v-if="panel === 'add'" title="添加房源" :busy="busy" :error="error" @close="closePanel">
       <form class="add-form" ref="addForm" @submit.prevent="addListing(false)" @paste="onPaste">
         <div class="grid-2">
@@ -90,7 +117,7 @@
             @drop.prevent="onDrop"
           >
             <input type="file" multiple accept="image/jpeg,image/png,image/webp" @change="onPickFiles" />
-            <span>选择、拖入或粘贴照片　{{ draftFiles.length }}/5</span>
+            <Icon name="photo" :size="24" /><span>选择、拖入或粘贴照片　{{ draftFiles.length }}/5</span>
           </label>
           <div v-if="draftFiles.length" class="thumb-grid">
             <div v-for="(item, idx) in draftFiles" :key="item.url" class="thumb">
@@ -202,13 +229,16 @@
         </fieldset>
       </form>
     </Panel>
-  </template>
+  </section>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import Panel from "../Panel.vue";
+import VisitPanel from "../VisitPanel.vue";
+import Icon from "../Icon.vue";
+import { projectTitle } from "../projectTitle";
 import { api, groupLabel, money, scoreText } from "../api";
 
 const route = useRoute();
@@ -218,7 +248,9 @@ const error = ref("");
 const busy = ref(false);
 const saveStatusText = ref("");
 const shift = ref("");
-const panel = ref<"add" | "filters" | "report" | null>(null);
+type PanelName = "add" | "filters" | "report" | "visit";
+const panel = ref<PanelName | null>(null);
+const visitResult = ref("");
 const addForm = ref<HTMLFormElement | null>(null);
 const dragging = ref(false);
 const selected = ref<string[]>([]);
@@ -303,11 +335,16 @@ function sameWeights(a: any, b: any) {
   return keys.every(k => Math.abs(a[k]/total(a) - b[k]/total(b)) < 0.00001);
 }
 
+const presets = [
+  { id: "default", title: "均衡", weights: defaultWeights },
+  { id: "commute", title: "通勤优先", weights: commuteWeights },
+  { id: "budget", title: "省钱优先", weights: budgetWeights },
+];
+
 const activePreset = computed(() => {
   const w = board.value?.preference?.weights;
   if (!w) return "";
-  return sameWeights(w, defaultWeights) ? "default" : sameWeights(w, commuteWeights) ? "commute"
-    : sameWeights(w, budgetWeights) ? "budget" : "";
+  return presets.find(option => sameWeights(w, option.weights))?.id || "";
 });
 
 function formatTime(raw: string) {
@@ -347,12 +384,44 @@ async function load(previous: string[] = []) {
   const firstLoad = !board.value || !board.value.preference;
   const data = await api<any>("/api/v1/projects/" + route.params.id);
   board.value = data;
+  visitResult.value = "";
   fill(data.preference);
   const ids = ["pass", "review", "fail", "unscored"].flatMap((key) => data.groups[key].map((card: any) => card.id));
   selected.value = selected.value.filter((id) => ids.includes(id));
   if (firstLoad) selected.value = ids.slice(0, 5);
   const next = orderOf(data);
   shift.value = previous.length && next.length && previous[0] !== next[0] ? next[0] + " 排在首位" : "";
+}
+
+function outcome(id: string) {
+  const groups = board.value.groups;
+  const key = visibleGroups.value.find(group => groups[group].some((c: any) => c.id === id));
+  if (!key) return null;
+  const index = groups[key].findIndex((c: any) => c.id === id);
+  const card = groups[key][index];
+  const ranked = key === "pass" && !card.score?.insufficient;
+  return { title: card.title, label: ranked ? "第 " + (index + 1) + " 名" : statusText(card, key),
+    score: ranked ? scoreText(card.score.rank_score) : null };
+}
+
+async function refreshAfterVisit(id: string) {
+  const before = outcome(id);
+  visitResult.value = "";
+  closePanel();
+  busy.value = true;
+  try {
+    await load();
+    const after = outcome(id);
+    if (!after) return;
+    const points = before?.score && after.score && before.score !== after.score
+      ? "得分从 " + before.score + " 变为 " + after.score + "，" : "";
+    const result = after.score ? "现排" + after.label : "当前状态为“" + after.label + "”";
+    visitResult.value = after.title + "已更新，" + points + result + "。";
+  } catch {
+    error.value = "看房结果已保存，请刷新页面查看最新排序。";
+  } finally {
+    busy.value = false;
+  }
 }
 
 function payload() {
@@ -455,7 +524,7 @@ function clearDraft() {
   draftFiles.value = [];
 }
 
-function openPanel(name: "add" | "filters" | "report") {
+function openPanel(name: PanelName) {
   error.value = "";
   panel.value = name;
 }

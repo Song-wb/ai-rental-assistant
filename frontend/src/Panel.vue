@@ -3,7 +3,7 @@
     <div class="panel-body">
       <div class="card-head">
         <h2>{{ title }}</h2>
-        <button type="button" class="close" aria-label="关闭" :disabled="busy" @click="close">×</button>
+        <button type="button" class="close" aria-label="关闭" :disabled="busy" @click="close"><Icon name="close" /></button>
       </div>
       <p v-if="error" role="alert" class="alert error">{{ error }}</p>
       <slot />
@@ -12,6 +12,7 @@
 </template>
 
 <script setup lang="ts">
+import Icon from "./Icon.vue";
 import { onMounted, onBeforeUnmount, ref } from "vue";
 
 const props = defineProps<{ title: string; busy: boolean; error?: string }>();

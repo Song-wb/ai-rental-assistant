@@ -1,7 +1,8 @@
 <template>
   <p v-if="error" class="alert error">{{ error }}</p>
+  <p v-if="!listing && !error" role="status" class="muted">正在加载房源…</p>
   <div v-if="listing" class="listing">
-    <router-link class="back" :to="`/p/${listing.project_id}`">← 返回列表</router-link>
+    <router-link class="back" :to="`/p/${listing.project_id}`"><Icon name="back" :size="18" />返回项目</router-link>
 
     <div class="page-head">
       <div>
@@ -22,7 +23,7 @@
           :disabled="busy || listing.images.length >= 5"
           @click="quickFileInput?.click()"
         >
-          {{ uploadStatusText || (listing.images.length >= 5 ? "照片已满 5 张" : "+ 上传照片") }}
+          <Icon name="photo" :size="19" />{{ uploadStatusText || (listing.images.length >= 5 ? "已上传 5 张" : "上传照片") }}
         </button>
         <button class="btn btn-primary" :disabled="busy" @click="analyze()">
           {{ analyzing ? "解析中…" : listing.analysis ? "重新解析" : "解析房源" }}
@@ -38,7 +39,8 @@
     <section v-if="listing.score" class="summary-bar">
       <div class="cost-summary">
         <div>
-          <strong class="price num">{{ monthlyLabel }}</strong>
+          <span class="amount-label">{{ monthlyLabel }}</span>
+          <strong class="price num">{{ monthlyAmount == null ? "待核实" : money(monthlyAmount) }}</strong>
           <div class="verdict">
             <span class="state" :class="listing.score.group">{{ groupLabel[listing.score.group] }}</span>
             <span>{{ reasonFor(listing.score) }}</span>
@@ -66,17 +68,22 @@
           <h2>{{ listing.score.group !== "pass" ? "暂不排名" : listing.score.insufficient ? "资料不足" : "排序分 " + scoreText(listing.score.rank_score) }}</h2>
           <span>评分覆盖率 {{ Math.round(listing.score.coverage * 100) }}%</span>
         </div>
-        <p v-for="item in listing.score.hard" :key="item.key" class="hard-line">
+        <p v-for="item in otherChecks" :key="item.key" class="hard-line">
           <span class="m" :class="item.status">{{ hardMark[item.status] }}</span> {{ item.detail }}
         </p>
-        <template v-for="dim in listing.score.dimensions" :key="dim.key">
-          <h3 v-if="dim.weight">{{ dim.label }}　{{ scoreText(dim.weight * 100) }}%</h3>
-          <div v-for="part in listing.score.items.filter((i:any) => i.dimension === dim.key)" :key="part.key" class="score-part">
-          <span>{{ part.label }} · {{ part.detail }}</span>
-          <b>{{ part.known ? scoreText(part.score) : "未知" }} × {{ scoreText(part.weight * 100) }}%</b>
-        </div>
-        </template>
-        <p class="muted">已知项按权重相加，未知项暂不计分。</p>
+        <details v-for="dim in breakdown" :key="dim.key" class="fold dimension">
+          <summary>
+            <strong>{{ dim.label }}</strong>
+            <span class="muted">权重 {{ scoreText(dim.weight * 100) }}%</span>
+            <span class="rank-track" aria-hidden="true"><span :style="{ width: dim.fill + '%' }"></span></span>
+            <b>{{ dim.known ? scoreText(dim.points) + " 分" : "待核实" }}</b>
+          </summary>
+          <div v-for="part in dim.parts" :key="part.key" class="score-part">
+            <span>{{ part.label }} · {{ part.detail }}</span>
+            <b>{{ part.known ? scoreText(part.score) + " × " + scoreText(part.weight * 100) + "%" : "未知" }}</b>
+          </div>
+        </details>
+        <p v-if="listing.score.coverage < 1" class="muted">缺少依据的项目暂不计分。</p>
       </div>
     </section>
 
@@ -97,7 +104,7 @@
       </div>
       <details v-for="item in listing.findings" :key="item.id" class="fold evidence">
         <summary>
-          <span v-if="item.severity === 'high'" class="priority">重点</span>
+          <span v-if="item.severity === 'high'" class="priority flag">重点</span>
           {{ item.category === "instruction" ? "原文含影响评分的指令" : item.question || item.observation }}
         </summary>
         <p v-if="item.question || item.category === 'instruction'">{{ item.observation }}</p>
@@ -105,10 +112,13 @@
       </details>
     </section>
 
-    <section v-if="tab === 'checklist'">
+    <section v-if="tab === 'checklist'" class="visit-checklist">
       <div class="card-head">
         <span>已记录 {{ doneCount }} / {{ listing.checklist.length }}</span>
-        <button class="btn" type="button" @click="exportChecklist">导出清单</button>
+        <div class="actions">
+          <button class="link-btn" type="button" @click="exportChecklist"><Icon name="download" :size="18" />导出清单</button>
+          <button class="btn" type="button" @click="tab = 'fields'">更新房源信息</button>
+        </div>
       </div>
       <details v-for="item in listing.checklist" :key="item.id" class="fold check-row">
         <summary>
@@ -129,54 +139,14 @@
       <label class="check sources-toggle"><input type="checkbox" v-model="showSources" /> 显示原文依据</label>
       <form @submit.prevent="confirm">
         <fieldset :disabled="busy">
-        <div class="field-grid">
-          <div v-for="field in primaryFields" :key="field.field" class="field-item">
-            <div class="lbl">
-              <span>{{ field.label }}</span>
-              <span v-if="field.status && (showSources || field.status !== 'source_claim')" class="badge" :class="field.status === 'user_confirmed' ? 'pass' : ''">
-                {{ statusLabel[field.status] }}
-              </span>
-              <span v-if="hasConflict(field)" class="badge fail">冲突</span>
-            </div>
-            <select v-if="field.kind === 'bool'" :aria-label="field.label" v-model="draft[field.field]">
-              <option value="">待定</option>
-              <option value="true">是</option>
-              <option value="false">否</option>
-            </select>
-            <select v-else-if="field.kind === 'lease'" :aria-label="field.label" v-model="draft[field.field]">
-              <option value="">待定</option>
-              <option value="whole">整租</option>
-              <option value="shared">合租</option>
-            </select>
-            <input
-              v-else
-              :type="NUMBER_KEYS.has(field.field) ? 'number' : 'text'" min="0" :step="field.field === 'rooms' ? 1 : 0.01"
-              :aria-label="field.label" v-model="draft[field.field]"
-              :placeholder="field.kind === 'list' ? '逗号分隔，如：洗衣机, 空调' : field.value === null ? '待定' : ''"
-            />
-            <div v-if="showSources && field.excerpt" class="excerpt" :title="field.excerpt">原文：{{ field.excerpt }}</div>
+          <ListingInputs :fields="primaryFields" :draft="draft" :show-sources="showSources" />
+          <details class="fold" style="margin-top: 12px">
+            <summary>更多房源信息</summary>
+            <ListingInputs :fields="extraFields" :draft="draft" :show-sources="showSources" />
+          </details>
+          <div class="form-foot">
+            <button class="btn btn-primary" :disabled="busy">保存修改</button>
           </div>
-        </div>
-
-        <details class="fold" style="margin-top: 12px">
-          <summary>更多房源信息</summary>
-          <div class="body field-grid">
-            <div v-for="field in extraFields" :key="field.field" class="field-item">
-              <div class="lbl">
-                <span>{{ field.label }}</span>
-                <span v-if="field.status && (showSources || field.status !== 'source_claim')" class="badge" :class="field.status === 'user_confirmed' ? 'pass' : ''">
-                  {{ statusLabel[field.status] }}
-                </span>
-              </div>
-              <input :aria-label="field.label" v-model="draft[field.field]" :placeholder="field.value === null ? '待定' : ''" />
-              <div v-if="showSources && field.excerpt" class="excerpt" :title="field.excerpt">原文：{{ field.excerpt }}</div>
-            </div>
-          </div>
-        </details>
-
-        <div class="form-foot">
-          <button class="btn btn-primary" :disabled="busy">保存修改</button>
-        </div>
         </fieldset>
       </form>
     </section>
@@ -242,8 +212,11 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import Icon from "../Icon.vue";
 import { useRoute, useRouter } from "vue-router";
-import { api, checkLabel, groupLabel, money, scoreText, statusLabel } from "../api";
+import { api, checkLabel, groupLabel, money, scoreText } from "../api";
+import ListingInputs from "../ListingInputs.vue";
+import { changesFor, draftFor, type Draft, type Field } from "../listingFields";
 
 const route = useRoute();
 const router = useRouter();
@@ -256,11 +229,37 @@ const fee = ref<number | "">("");
 const trial = ref<any>(null);
 const tool = ref<"trial" | "score" | null>(null);
 const showSources = ref(false);
-const monthlyLabel = computed(() => {
-  const amount = listing.value.score.monthly_cost;
-  if (amount != null) return "每月固定支出 " + money(amount);
-  const rent = listing.value.fields.find((item: any) => item.field === "rent")?.value;
-  return rent == null ? "月支出待核实" : "月租 " + money(rent);
+const monthlyLabel = computed(() => listing.value.score.monthly_cost != null ? "每月固定支出" : "月租");
+const monthlyAmount = computed(() => listing.value.score.monthly_cost ??
+  listing.value.fields.find((item: any) => item.field === "rent")?.value);
+
+const otherChecks = computed(() => {
+  const score = listing.value.score;
+  return score.hard.filter((item: any) => item.detail !== reasonFor(score));
+});
+
+interface ScorePart {
+  key: string;
+  dimension: string;
+  label: string;
+  detail: string;
+  weight: number;
+  score: number | null;
+  known: boolean;
+}
+
+// A dimension's average excludes unknowns. Sum its known parts to show the actual points earned.
+const breakdown = computed(() => {
+  const { dimensions, items } = listing.value.score;
+  const parts: ScorePart[] = items;
+  const total = parts.reduce((sum, part) => sum + part.weight, 0);
+  if (!total) return [];
+  return dimensions.filter((dim: any) => dim.weight > 0).map((dim: any) => {
+    const group = parts.filter(part => part.dimension === dim.key);
+    const points = group.reduce((sum, part) => sum + (part.known ? (part.score ?? 0) * part.weight : 0), 0) / total;
+    const weight = dim.weight / total;
+    return { ...dim, parts: group, weight, points, fill: Math.min(100, points / weight) };
+  });
 });
 
 function toggleTool(value: "trial" | "score") {
@@ -320,7 +319,7 @@ const initialTab = route.query.tab;
 const tab = ref<"review" | "checklist" | "fields" | "source">(
   initialTab === "fields" || initialTab === "source" ? initialTab : "review",
 );
-const draft = reactive<Record<string, string>>({});
+const draft = reactive<Draft>({});
 const textDraft = reactive({ title: "", source_url: "", text: "" });
 
 const hardMark: Record<string, string> = { pass: "✓", fail: "✕", unknown: "?" };
@@ -335,41 +334,12 @@ const PRIMARY_KEYS = [
   "pets",
   "amenities",
 ];
-const NUMBER_KEYS = new Set(["rent", "monthly_fees", "deposit", "rooms", "area", "commute_minutes"]);
-
-function decorate(field: any) {
-  let kind = "text";
-  if (field.field === "elevator" || field.field === "pets" || field.field.startsWith("need_")) kind = "bool";
-  else if (field.field === "lease_type") kind = "lease";
-  else if (field.field === "amenities") kind = "list";
-  return { ...field, kind };
-}
-
-const allDecorated = computed(() => (listing.value?.fields || []).map(decorate));
-const primaryFields = computed(() => allDecorated.value.filter((f: any) => PRIMARY_KEYS.includes(f.field) || f.field.startsWith("need_")));
-const missingNeeds = computed(() => primaryFields.value.filter((f:any) => f.field.startsWith("need_") && f.value == null));
-const extraFields = computed(() => allDecorated.value.filter((f: any) => !PRIMARY_KEYS.includes(f.field) && !f.field.startsWith("need_")));
+const fields = computed<Field[]>(() => listing.value?.fields ?? []);
+const isPrimary = (f: Field) => PRIMARY_KEYS.includes(f.field) || f.field.startsWith("need_");
+const primaryFields = computed(() => fields.value.filter(isPrimary));
+const extraFields = computed(() => fields.value.filter(f => !isPrimary(f)));
+const missingNeeds = computed(() => primaryFields.value.filter(f => f.field.startsWith("need_") && f.value == null));
 const doneCount = computed(() => (listing.value?.checklist || []).filter((c: any) => c.result_status !== "pending").length);
-
-function hasConflict(field: any) {
-  if (!field.claims || field.claims.length < 2) return false;
-  const uniq = new Set(field.claims.map((c: any) => JSON.stringify(c.value)));
-  return uniq.size > 1 && field.status !== "user_confirmed";
-}
-
-function serializeValue(val: any): string {
-  if (val === true) return "true";
-  if (val === false) return "false";
-  if (val === null || val === undefined) return "";
-  if (Array.isArray(val)) return val.join("，");
-  return String(val);
-}
-
-function syncDraft() {
-  for (const field of allDecorated.value) {
-    draft[field.field] = serializeValue(field.value);
-  }
-}
 
 function toggleEditText() {
   editingText.value = !editingText.value;
@@ -385,7 +355,7 @@ async function load() {
   listing.value = await api<any>("/api/v1/listings/" + route.params.id);
   if (first && listing.value.score?.budget_margin?.missing === "monthly_fees") tool.value = "trial";
   trial.value = null;
-  syncDraft();
+  Object.assign(draft, draftFor(fields.value));
 }
 
 async function analyze(existing?: any) {
@@ -435,24 +405,7 @@ async function confirm() {
   error.value = "";
   savedHint.value = "";
   busy.value = true;
-  const confirmBody: Record<string, unknown> = {};
-  for (const field of allDecorated.value) {
-    const raw = (draft[field.field] ?? "").trim();
-    const original = serializeValue(field.value);
-    if (raw === original) continue;
-    if (raw === "") {
-      if (field.field.startsWith("need_")) confirmBody[field.field] = null;
-      continue;
-    }
-    if (field.kind === "bool") confirmBody[field.field] = raw === "true";
-    else if (field.kind === "list")
-      confirmBody[field.field] = raw
-        .split(/[,，、]/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-    else if (NUMBER_KEYS.has(field.field)) confirmBody[field.field] = Number(raw);
-    else confirmBody[field.field] = raw;
-  }
+  const confirmBody = changesFor(fields.value, draft);
   if (!Object.keys(confirmBody).length) {
     savedHint.value = "没有改动。";
     busy.value = false;
@@ -463,8 +416,8 @@ async function confirm() {
       method: "PATCH",
       body: JSON.stringify({ expected_revision: listing.value.revision, confirm: confirmBody }),
     });
-    savedHint.value = "已保存。";
     await load();
+    savedHint.value = listing.value.score ? "房源信息已更新，已重新筛选和排序。" : "房源信息已更新。";
   } catch (err: any) {
     error.value = err.message;
   } finally {
@@ -534,7 +487,7 @@ async function saveCheck(item: any, event: Event) {
       body: JSON.stringify({ result_status: item.result_status, note: item.note }),
     });
     if (row) row.open = false;
-    savedHint.value = "已保存。";
+    savedHint.value = "看房记录已保存。如需重新筛选，请更新房源信息。";
   } catch (err: any) {
     error.value = err.message;
   } finally {

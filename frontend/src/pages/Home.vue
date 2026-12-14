@@ -1,70 +1,97 @@
 <template>
   <div class="home-wrap">
-    <header class="page-head">
+    <Teleport to="#project-actions">
+      <button class="sample-link" :disabled="busy" @click="sample">
+        <Icon name="layers" :size="19" />{{ busy && !creating ? "导入中…" : "导入示例" }}
+      </button>
+    </Teleport>
+    <header class="page-head directory-head">
       <h1>我的项目</h1>
-      <div class="actions">
-        <button class="btn" :disabled="busy" @click="sample">导入示例</button>
-        <button v-if="items.length" class="btn btn-primary" :disabled="busy" @click="creating = true">＋ 新建项目</button>
+      <div v-if="items.length" class="directory-tools">
+        <label class="search">
+          <Icon name="search" :size="19" />
+          <input v-model="query" type="search" aria-label="搜索项目或城市" placeholder="搜索项目或城市" />
+        </label>
       </div>
+      <button v-if="items.length" class="btn btn-primary" :disabled="busy" @click="creating = true">
+        <Icon name="plus" />新建项目
+      </button>
     </header>
-
-    <p v-if="error && !creating" class="alert error">{{ error }}</p>
+    <p v-if="error && !creating" class="alert error" role="alert">
+      {{ error }} <button v-if="!loaded" class="link-btn" @click="load">重试</button>
+    </p>
 
     <Panel v-if="creating" title="新建项目" :busy="busy" :error="error" @close="creating = false; error = ''">
       <form @submit.prevent="create">
-        <label class="field">项目名称<input v-model.trim="name" required maxlength="200" autofocus placeholder="例如：毕业租房" /></label>
-        <label class="field">城市<input v-model="city" placeholder="上海" /></label>
-        <button class="btn btn-primary btn-block" :disabled="busy">创建项目</button>
+        <label class="field">项目名称<input v-model.trim="name" required maxlength="200" autofocus placeholder="例如，在学校附近租房" /></label>
+        <label class="field">城市<input v-model.trim="city" placeholder="上海" /></label>
+        <button class="btn btn-primary btn-block" :disabled="busy || !name.trim()">{{ busy ? "创建中…" : "创建项目" }}</button>
       </form>
     </Panel>
 
-    <form v-if="loaded && !items.length" class="home-create" @submit.prevent="create">
-      <div class="home-create-row">
-        <label class="field">项目名称<input v-model.trim="name" required maxlength="200" placeholder="例如：毕业前在学校附近租房" /></label>
-        <label class="field">城市<input v-model="city" placeholder="上海" /></label>
-        <button class="btn btn-primary" :disabled="busy">创建</button>
+    <p v-if="!loaded && !error" role="status" class="muted">正在加载项目…</p>
+    <section v-else-if="loaded && !items.length" class="start-project">
+      <div>
+        <h2>开始第一次选房</h2>
+        <p>看房前筛选房源，看房后补充实情再比较。</p>
+        <button class="btn btn-primary" :disabled="busy" @click="creating = true"><Icon name="plus" />新建项目</button>
       </div>
-    </form>
-
-    <div v-if="items.length" class="list-card project-index">
-      <router-link v-for="item in items" :key="item.id" class="list-row" :to="`/p/${item.id}`">
-        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 20V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v12H3Z" />
-          <path d="M3 10h18" />
-        </svg>
-        <strong class="project-name" :title="created(item.created_at)">{{ item.name }}</strong>
-        <span class="city">{{ item.city }}</span>
-        <span class="count">{{ item.listing_count }} 套房源</span>
-        <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 4 6 6-6 6" /></svg>
+    </section>
+    <div v-else-if="items.length && !projects.length" class="empty" role="status">
+      没有匹配的项目。<button class="link-btn" @click="query = ''">清除搜索</button>
+    </div>
+    <div v-else-if="projects.length" class="project-index">
+      <router-link v-for="item in projects" :key="item.id" class="project-link"
+        :to="'/p/' + item.id" :title="item.name" :aria-label="item.name + '，' + item.listing_count + ' 套房源'">
+        <strong class="project-name">{{ projectTitle(item.name) }}</strong>
+        <span v-if="item.city" class="city"><Icon name="pin" :size="17" />{{ item.city }}</span>
+        <span class="listing-count">{{ item.listing_count }} 套房源</span>
+        <Icon name="chevron" class="project-arrow" :size="19" />
       </router-link>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import Panel from "../Panel.vue";
+import Icon from "../Icon.vue";
 import { api } from "../api";
+import { projectTitle } from "../projectTitle";
 
+interface ProjectItem {
+  id: string;
+  name: string;
+  city: string;
+  listing_count: number;
+}
+const query = ref("");
 const router = useRouter();
 const creating = ref(false);
 const loaded = ref(false);
-const items = ref<any[]>([]);
+const items = ref<ProjectItem[]>([]);
 const name = ref("");
 const city = ref("上海");
 const error = ref("");
 const busy = ref(false);
 
-function created(raw: string) {
-  if (!raw || !Number.isFinite(Date.parse(raw))) return "";
-  return new Date(raw).toLocaleDateString("zh-CN", { year: "numeric", month: "short", day: "numeric" });
-}
+const projects = computed(() => {
+  const q = query.value.trim().toLowerCase();
+  if (!q) return items.value;
+  return items.value.filter(item => [item.name, item.city, projectTitle(item.name)]
+    .some(value => value?.toLowerCase().includes(q)));
+});
 
 async function load() {
-  const data = await api<{ items: any[] }>("/api/v1/projects");
-  items.value = data.items;
-  loaded.value = true;
+  error.value = "";
+  try {
+    const data = await api<{ items: ProjectItem[] }>("/api/v1/projects");
+    items.value = data.items;
+    loaded.value = true;
+  } catch (err: any) {
+    error.value = err.message;
+  }
 }
 
 async function create() {
@@ -96,5 +123,5 @@ async function sample() {
   }
 }
 
-onMounted(() => load().catch((err) => (error.value = err.message)));
+onMounted(load);
 </script>

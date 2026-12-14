@@ -2,7 +2,7 @@
   <div class="report-wrap">
     <p v-if="error" class="alert error">{{ error }}</p>
     <template v-if="report">
-      <router-link v-if="report.project_id" class="back" :to="`/p/${report.project_id}`">← 返回项目</router-link>
+      <router-link v-if="report.project_id" class="back" :to="`/p/${report.project_id}`"><Icon name="back" :size="18" />返回项目</router-link>
 
       <div class="page-head">
         <div>
@@ -11,7 +11,7 @@
         </div>
         <div class="actions">
           <button class="btn" @click="printPage">打印 / PDF</button>
-          <button class="btn btn-primary" @click="download">导出 Markdown</button>
+          <button class="btn btn-primary" @click="download"><Icon name="download" :size="18" />导出 Markdown</button>
         </div>
       </div>
 
@@ -26,7 +26,7 @@
             </tr>
           </tbody>
         </table>
-        <p v-if="explanation">{{ explanation }}</p>
+        <p v-if="explanation" class="comparison-note"><Icon name="compare" />{{ explanation }}</p>
         <button class="link-btn" type="button" :aria-expanded="expanded" aria-controls="report-body" @click="expanded = !expanded">
           {{ expanded ? "收起完整报告" : "查看完整报告" }}
         </button>
@@ -38,6 +38,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import Icon from "../Icon.vue";
 import { useRoute } from "vue-router";
 import { api, groupLabel, money } from "../api";
 
